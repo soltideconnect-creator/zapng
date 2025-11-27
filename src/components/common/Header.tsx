@@ -49,7 +49,7 @@ const Header = () => {
               <Zap className="w-6 h-6 text-primary-foreground" />
             </div>
             <span className="text-xl font-bold gradient-text hidden xl:inline">
-              Nigerian VTU
+              ZapNG
             </span>
           </Link>
 

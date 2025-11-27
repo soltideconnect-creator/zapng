@@ -1,4 +1,4 @@
-# Quick Start Guide - Nigerian VTU Platform
+# Quick Start Guide - ZapNG
 
 ## 🚀 Get Started in 5 Minutes
 

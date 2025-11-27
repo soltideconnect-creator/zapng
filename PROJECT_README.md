@@ -1,4 +1,4 @@
-# Nigerian VTU & Bills Payment Platform
+# ZapNG
 
 A comprehensive SaaS platform for Nigerian VTU (Virtual Top-Up) and bills payment services, designed specifically for resellers.
 
@@ -36,7 +36,7 @@ A comprehensive SaaS platform for Nigerian VTU (Virtual Top-Up) and bills paymen
 
 ### 📱 Design
 - Responsive design (desktop-first with mobile adaptation)
-- Nigerian VTU theme colors:
+- ZapNG theme colors:
   - Primary: Deep Blue (#1E3A8A)
   - Secondary: Vibrant Orange (#F97316)
 - Inspired by PiggyVest and Risevest

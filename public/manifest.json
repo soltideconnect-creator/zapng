@@ -1,0 +1,22 @@
+{
+  "name": "ZapNG - Fast Recharge & Bills",
+  "short_name": "ZapNG",
+  "description": "Fast airtime recharge, data bundles, electricity bills, cable TV and betting wallet top-up",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1E3A8A",
+  "theme_color": "#1E3A8A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

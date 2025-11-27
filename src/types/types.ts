@@ -1,4 +1,4 @@
-// Database Types for Nigerian VTU & Bills Payment Platform
+// Database Types for ZapNG Platform
 
 export type UserRole = 'user' | 'admin';
 

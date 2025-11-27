@@ -32,7 +32,7 @@ export default function Login() {
       if (data.user) {
         toast({
           title: 'Login successful',
-          description: 'Welcome back to Nigerian VTU Platform'
+          description: 'Welcome back to ZapNG'
         });
         navigate('/');
       }
@@ -96,8 +96,8 @@ export default function Login() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary mb-4">
             <Zap className="w-8 h-8 text-primary-foreground" />
           </div>
-          <h1 className="text-3xl font-bold gradient-text mb-2">Nigerian VTU Platform</h1>
-          <p className="text-muted-foreground">Airtime, Data, Bills & More</p>
+          <h1 className="text-3xl font-bold gradient-text mb-2">ZapNG</h1>
+          <p className="text-muted-foreground">Fast Recharge & Bills</p>
         </div>
 
         <Card className="shadow-elegant">
@@ -216,7 +216,7 @@ export default function Login() {
 
         <p className="text-center text-sm text-muted-foreground mt-6">
           <Smartphone className="inline w-4 h-4 mr-1" />
-          Trusted by Nigerian resellers nationwide
+          Trusted by resellers nationwide
         </p>
       </div>
     </div>

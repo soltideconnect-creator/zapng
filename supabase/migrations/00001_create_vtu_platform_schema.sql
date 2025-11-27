@@ -1,8 +1,8 @@
 /*
-# Nigerian VTU & Bills Payment Platform - Database Schema
+# ZapNG Platform - Database Schema
 
 ## Overview
-This migration creates the complete database structure for a Nigerian VTU (Virtual Top-Up) 
+This migration creates the complete database structure for ZapNG, a Nigerian VTU (Virtual Top-Up) 
 and bills payment platform targeting resellers. The platform supports airtime, data bundles, 
 electricity bills, cable TV subscriptions, and betting wallet top-ups.
 

@@ -1,4 +1,4 @@
-# Nigerian VTU & Bills Payment SaaS - Implementation Plan
+# ZapNG - Implementation Plan
 
 ## Phase 1: Project Setup & Configuration
 - [x] Initialize Supabase project
@@ -98,7 +98,7 @@
 ✅ Transaction history with CSV export
 ✅ Admin panel with profit margin settings and user management
 ✅ SIM gateway placeholder functions
-✅ Responsive design with Nigerian VTU theme colors
+✅ Responsive design with ZapNG theme colors
 ✅ Database with sample data plans and cable plans
 
 ## Remaining Work (Optional Enhancements)

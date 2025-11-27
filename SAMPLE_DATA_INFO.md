@@ -1,7 +1,7 @@
 # Sample Data Information
 
 ## Overview
-The database has been pre-populated with sample data to help you get started quickly. This data represents real Nigerian VTU services and pricing.
+The database has been pre-populated with sample data to help you get started quickly. This data represents real ZapNG services and pricing.
 
 ## ⚠️ Important Notice
 

@@ -1,7 +1,7 @@
-# Nigerian VTU & Bills Payment Platform - Deployment Guide
+# ZapNG - Deployment Guide
 
 ## Overview
-This guide covers deploying the Nigerian VTU & Bills Payment SaaS platform to production.
+This guide covers deploying the ZapNG platform to production.
 
 ## Prerequisites
 - Supabase account
