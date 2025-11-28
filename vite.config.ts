@@ -8,22 +8,15 @@ import { miaodaDevPlugin } from "miaoda-sc-plugin";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    svgr({
+  plugins: [react(), svgr({
       svgrOptions: {
-        icon: true,
-        exportType: 'named',
-        namedExport: 'ReactComponent',
-      },
-    }),
-    VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'favicon.png', 'icons/*.png'],
+        icon: true, exportType: 'named', namedExport: 'ReactComponent', }, }), VitePWA({
+      registerType: 'autoUpdate', includeAssets: ['favicon.svg', 'favicon.png', 'icons/*.png', miaodaDevPlugin()],
       manifest: {
         name: 'ZapNG',
         short_name: 'ZapNG',
-        description: "Nigeria's Fastest VTU & Bills API - Airtime, Data, Electricity, Cable TV & More",
+        description:
+          "Nigeria's Fastest VTU & Bills API - Airtime, Data, Electricity, Cable TV & More",
         theme_color: '#FB923C',
         background_color: '#0F172A',
         display: 'standalone',
@@ -58,7 +51,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff,woff2}'],
+        globPatterns: [
+          '**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff,woff2}',
+        ],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -118,7 +113,11 @@ export default defineConfig({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'ui-vendor': ['@radix-ui/react-dialog', '@radix-ui/react-toast', '@radix-ui/react-select'],
+          'ui-vendor': [
+            '@radix-ui/react-dialog',
+            '@radix-ui/react-toast',
+            '@radix-ui/react-select',
+          ],
         },
       },
     },
