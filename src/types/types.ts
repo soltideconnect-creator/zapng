@@ -206,3 +206,111 @@ export interface APITransactionResponse {
   recipient: string;
   created_at: string;
 }
+
+// AI Features Types
+
+export type NotificationSeverity = 'info' | 'warning' | 'critical';
+export type PortStatus = 'active' | 'maintenance' | 'disabled';
+
+export interface PriceHistory {
+  id: number;
+  network: string;
+  product_type: string;
+  product_name: string;
+  price: number;
+  cost_price: number | null;
+  created_at: string;
+}
+
+export interface PortStats {
+  id: number;
+  port_number: number;
+  port_name: string;
+  network: string;
+  total_transactions: number;
+  successful_transactions: number;
+  failed_transactions: number;
+  success_rate: number;
+  last_100_success_rate: number;
+  status: PortStatus;
+  last_transaction_at: string | null;
+  updated_at: string;
+}
+
+export interface AINotification {
+  id: number;
+  user_id: string | null;
+  notification_type: string;
+  title: string;
+  message: string;
+  severity: NotificationSeverity;
+  is_read: boolean;
+  metadata: Record<string, any> | null;
+  created_at: string;
+}
+
+export interface ChatHistory {
+  id: number;
+  user_id: string;
+  message: string;
+  response: string;
+  intent: string | null;
+  action_taken: Record<string, any> | null;
+  created_at: string;
+}
+
+export interface WalletAnalytics {
+  id: number;
+  user_id: string;
+  daily_average_spend: number;
+  weekly_average_spend: number;
+  monthly_average_spend: number;
+  predicted_runout_hours: number | null;
+  recommended_topup: number | null;
+  last_calculated_at: string;
+  updated_at: string;
+}
+
+export interface TransactionLog {
+  id: number;
+  user_id: string;
+  transaction_type: string;
+  amount: number;
+  port_number: number | null;
+  status: TransactionStatus;
+  response_time_ms: number | null;
+  error_message: string | null;
+  created_at: string;
+}
+
+// AI Chat Types
+export interface AIChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: string;
+}
+
+export interface AIChatIntent {
+  intent: string;
+  confidence: number;
+  parameters: Record<string, any>;
+}
+
+// Price Alert Types
+export interface PriceAlert {
+  network: string;
+  product_name: string;
+  old_price: number;
+  new_price: number;
+  price_drop: number;
+  percentage_drop: number;
+}
+
+// Wallet Prediction Types
+export interface WalletPrediction {
+  current_balance: number;
+  daily_average_spend: number;
+  predicted_runout_hours: number | null;
+  recommended_topup: number;
+  urgency: 'low' | 'medium' | 'high' | 'critical';
+}

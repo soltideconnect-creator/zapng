@@ -7,6 +7,7 @@ import Sidebar from '@/components/common/Sidebar';
 import TopBar from '@/components/common/TopBar';
 import PWAInstallPrompt from '@/components/common/PWAInstallPrompt';
 import OfflineIndicator from '@/components/common/OfflineIndicator';
+import { AIChatAssistant } from '@/components/ai/AIChatAssistant';
 import APIDocs from '@/pages/APIDocs';
 import Login from '@/pages/Login';
 import routes from './routes';
@@ -33,6 +34,7 @@ function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
       </div>
+      <AIChatAssistant />
     </div>
   );
 }

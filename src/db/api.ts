@@ -507,3 +507,242 @@ export const authenticateAPIUser = async (apiKey: string, apiSecret: string): Pr
 
   return data;
 };
+
+// AI Features APIs
+
+import type {
+  PriceHistory,
+  PortStats,
+  AINotification,
+  ChatHistory,
+  WalletAnalytics,
+  TransactionLog,
+  WalletPrediction
+} from '@/types/types';
+
+// Price History APIs
+export const getPriceHistory = async (network?: string, productType?: string): Promise<PriceHistory[]> => {
+  let query = supabase
+    .from('price_history')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(100);
+
+  if (network) query = query.eq('network', network);
+  if (productType) query = query.eq('product_type', productType);
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getLatestPrices = async (): Promise<PriceHistory[]> => {
+  const { data, error } = await supabase
+    .from('price_history')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(50);
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const addPriceHistory = async (priceData: Omit<PriceHistory, 'id' | 'created_at'>): Promise<PriceHistory> => {
+  const { data, error } = await supabase
+    .from('price_history')
+    .insert(priceData)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new Error('Failed to add price history');
+  return data;
+};
+
+// Port Stats APIs
+export const getAllPortStats = async (): Promise<PortStats[]> => {
+  const { data, error } = await supabase
+    .from('port_stats')
+    .select('*')
+    .order('last_100_success_rate', { ascending: false });
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getPortStatsByNetwork = async (network: string): Promise<PortStats[]> => {
+  const { data, error } = await supabase
+    .from('port_stats')
+    .select('*')
+    .eq('network', network)
+    .order('last_100_success_rate', { ascending: false });
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getBestPort = async (network: string): Promise<number | null> => {
+  const { data, error } = await supabase.rpc('get_best_port', {
+    target_network: network
+  });
+
+  if (error) throw error;
+  return data;
+};
+
+export const updatePortStatsAfterTransaction = async (portNumber: number, success: boolean): Promise<void> => {
+  const { error } = await supabase.rpc('update_port_stats', {
+    p_port_number: portNumber,
+    p_success: success
+  });
+
+  if (error) throw error;
+};
+
+// AI Notifications APIs
+export const getUserNotifications = async (userId: string): Promise<AINotification[]> => {
+  const { data, error } = await supabase
+    .from('ai_notifications')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(50);
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getUnreadNotifications = async (userId: string): Promise<AINotification[]> => {
+  const { data, error } = await supabase
+    .from('ai_notifications')
+    .select('*')
+    .eq('user_id', userId)
+    .eq('is_read', false)
+    .order('created_at', { ascending: false });
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const markNotificationAsRead = async (notificationId: number): Promise<void> => {
+  const { error } = await supabase
+    .from('ai_notifications')
+    .update({ is_read: true })
+    .eq('id', notificationId);
+
+  if (error) throw error;
+};
+
+export const markAllNotificationsAsRead = async (userId: string): Promise<void> => {
+  const { error } = await supabase
+    .from('ai_notifications')
+    .update({ is_read: true })
+    .eq('user_id', userId)
+    .eq('is_read', false);
+
+  if (error) throw error;
+};
+
+export const createNotification = async (
+  notification: Omit<AINotification, 'id' | 'created_at' | 'is_read'>
+): Promise<AINotification> => {
+  const { data, error } = await supabase
+    .from('ai_notifications')
+    .insert(notification)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new Error('Failed to create notification');
+  return data;
+};
+
+// Chat History APIs
+export const getChatHistory = async (userId: string, limit = 50): Promise<ChatHistory[]> => {
+  const { data, error } = await supabase
+    .from('chat_history')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const addChatMessage = async (
+  chatData: Omit<ChatHistory, 'id' | 'created_at'>
+): Promise<ChatHistory> => {
+  const { data, error } = await supabase
+    .from('chat_history')
+    .insert(chatData)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new Error('Failed to add chat message');
+  return data;
+};
+
+// Wallet Analytics APIs
+export const getWalletAnalytics = async (userId: string): Promise<WalletAnalytics | null> => {
+  const { data, error } = await supabase
+    .from('wallet_analytics')
+    .select('*')
+    .eq('user_id', userId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+export const calculateWalletPrediction = async (userId: string): Promise<WalletPrediction> => {
+  const { data, error } = await supabase.rpc('calculate_wallet_prediction', {
+    p_user_id: userId
+  });
+
+  if (error) throw error;
+  if (!data) throw new Error('Failed to calculate wallet prediction');
+
+  let urgency: 'low' | 'medium' | 'high' | 'critical' = 'low';
+  if (data.predicted_runout_hours !== null) {
+    if (data.predicted_runout_hours < 6) urgency = 'critical';
+    else if (data.predicted_runout_hours < 24) urgency = 'high';
+    else if (data.predicted_runout_hours < 72) urgency = 'medium';
+  }
+
+  return {
+    current_balance: data.current_balance,
+    daily_average_spend: data.daily_average_spend,
+    predicted_runout_hours: data.predicted_runout_hours,
+    recommended_topup: data.recommended_topup,
+    urgency
+  };
+};
+
+// Transaction Logs APIs
+export const addTransactionLog = async (
+  logData: Omit<TransactionLog, 'id' | 'created_at'>
+): Promise<TransactionLog> => {
+  const { data, error } = await supabase
+    .from('transaction_logs')
+    .insert(logData)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new Error('Failed to add transaction log');
+  return data;
+};
+
+export const getTransactionLogs = async (userId: string, limit = 100): Promise<TransactionLog[]> => {
+  const { data, error } = await supabase
+    .from('transaction_logs')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};

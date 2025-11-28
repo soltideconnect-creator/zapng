@@ -6,6 +6,9 @@ import { getCurrentUserWallet, getCurrentUserTransactions } from '@/db/api';
 import type { Wallet, Transaction } from '@/types/types';
 import { useToast } from '@/hooks/use-toast';
 import WhatsAppButton from '@/components/common/WhatsAppButton';
+import { AIPricingBanner } from '@/components/ai/AIPricingBanner';
+import { PredictiveAnalyticsWidget } from '@/components/ai/PredictiveAnalyticsWidget';
+import { SmartPortRoutingIndicator } from '@/components/ai/SmartPortRoutingIndicator';
 import {
   Smartphone,
   Wifi,
@@ -299,6 +302,18 @@ export default function Dashboard() {
               <p className="text-xs text-muted-foreground mt-1">Active account</p>
             </CardContent>
           </Card>
+        </div>
+
+        {/* AI Features Section */}
+        <div className="space-y-6">
+          {/* AI Pricing Alerts */}
+          <AIPricingBanner />
+
+          {/* AI Widgets Grid */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            <PredictiveAnalyticsWidget />
+            <SmartPortRoutingIndicator />
+          </div>
         </div>
 
         {/* Quick Services */}

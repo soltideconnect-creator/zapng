@@ -1,4 +1,4 @@
-# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION - UPDATED WITH PUBLIC API DOCS)
+# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION - WITH AI FEATURES)
 
 ## 1. Application Overview
 
@@ -6,7 +6,7 @@
 Nigerian VTU & Bills Payment Platform (ZapNG)
 
 ### 1.2 Application Description
-A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting the Nigerian market, focused on reseller business model. Provides airtime recharge, data bundles, electricity bills, cable TV subscriptions, betting wallet top-ups, and examination PIN purchases. Features a completely free public API service for Tier-3 resellers and developers.
+A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting the Nigerian market, focused on reseller business model. Provides airtime recharge, data bundles, electricity bills, cable TV subscriptions, betting wallet top-ups, and examination PIN purchases. Features a completely free public API service for Tier-3 resellers and developers. **NOW POWERED BY 4 KILLER AI FEATURES** making it the smartest VTU platform in Africa.
 
 ### 1.3 Target Users
 - Service resellers in Nigeria
@@ -14,13 +14,11 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 \n## 2. Core Services
 
 ### 2.1 Airtime Recharge Service
-- Supported Networks: MTN, Airtel, Glo, 9mobile\n- Function: Recharge airtime for Nigerian mobile numbers
+- Supported Networks: MTN, Airtel, Glo, 9mobile
+- Function: Recharge airtime for Nigerian mobile numbers
 - Brand Display: Use official network colors and logos
   - MTN: Yellow background + official MTN logo
-  - Airtel: Red background + official Airtel logo
-  - Glo: Green background + official Glo logo
-  - 9mobile: Green background + official 9mobile logo
-\n### 2.2 Data Bundle Service
+  - Airtel: Red background + official Airtel logo\n  - Glo: Green background + official Glo logo\n  - 9mobile: Green background + official 9mobile logo\n\n### 2.2 Data Bundle Service
 - MTN SME data bundles\n- Airtel CG data bundles
 - Glo full range bundles
 - 9mobile full range bundles
@@ -28,8 +26,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 ### 2.3 Electricity Bill Payment
 - Supported Companies: IKEJA Electric,EEDC, PHCN, ABUJA, KADUNA, YOLA, etc.
 - Function: Meter number payment\n\n### 2.4 Cable TV Subscription
-- Supported Platforms: DSTV, GOTV, Startimes\n- Function: Subscription renewal
-- Brand Display: Use official DSTV, GOtv, Startimes logos
+- Supported Platforms: DSTV, GOTV, Startimes\n- Function: Subscription renewal\n- Brand Display: Use official DSTV, GOtv, Startimes logos
 
 ### 2.5 Betting Wallet Top-up
 - Supported Platforms: Bet9ja, Sportybet, etc.
@@ -44,40 +41,40 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 ### 3.1 User Authentication System
 - Reseller registration and login
 - Implement email/password authentication using NextAuth v5
-- Google OAuth is prohibited\n\n### 3.2 Header Section (Top-right)
+- Google OAuth is prohibited\n
+### 3.2 Header Section (Top-right)
 - Display:'Hello, [Username]' (e.g., 'Hello, Solomon') + current wallet balance in bold orange (₦)
 - Real-time balance display
 - Low balance warning: Red sticky banner when balance < ₦5,000
-- Red 'Logout' button with icon\n- Header must be visible and persistent across all pages
+- Red 'Logout' button with icon
+- Header must be visible and persistent across all pages
 
 ### 3.3 Wallet System
 - Naira (₦) balance display (persistent in top-right header)
 - Recharge history\n- Balance change tracking
 - Low balance alert: Red banner when balance < ₦5,000
-
-### 3.4 Wallet Recharge Function
-- Supported Payment Gateways: Monnify, Paystack, Flutterwave, Squad
-- Complete webhook receiving and verification mechanism
+\n### 3.4 Wallet Recharge Function
+- Supported Payment Gateways: Monnify, Paystack, Flutterwave, Squad\n- Complete webhook receiving and verification mechanism
 - Real-time recharge status updates
 \n### 3.5 Reseller Dashboard
 - PiggyVest/Risevest color scheme (Deep blue #0F172A + Orange accent #FB923C)
 - Glowing card effects with subtle animations
-- 4 Glowing Statistic Cards:
-  - Today's Sales
-  - This Month
-  - Total Users
+- 4Glowing Statistic Cards:\n  - Today's Sales\n  - This Month\n  - Total Users
   - Wallet Balance
-- Real-time last 5 transactions feed (auto-refresh every 10 seconds)
+- Real-time last5 transactions feed (auto-refresh every 10 seconds)
 - Quick service access cards
 - Orange glow animations applied throughout
+- **NEW: AI Predictive Analytics Widget** (see section 3.25)
+- **NEW: AI Pricing Alert Banner** (see section 3.22)
 
 ### 3.6 Transaction Management
-- Complete transaction history\n- CSV export function\n- Transaction status tracking
+- Complete transaction history\n- CSV export function
+- Transaction status tracking
 - Network logo + color display on transaction history rows
 
 ### 3.7 Transaction Success Page
 - Route: /success/[id]
-- Big green checkmark + 'Transaction Successful!' message
+- Big green checkmark +'Transaction Successful!' message
 - Display all transaction details
 - 'Share on WhatsApp' button with pre-filled message
 - 'Back to Dashboard' button
@@ -89,23 +86,23 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 \n### 3.9 Profit Margin Settings
 - Admin can set 5-30% profit margin for each service
 - Tier-3 resellers can add ₦2-₦20 extra markup on top of platform pricing
--'My Pricing / Margins' page in Settings menu
+- 'My Pricing / Margins' page in Settings menu
 
 ### 3.10 PWA Features
 - Installable to device\n- Offline access to history
 - Native app experience
 \n### 3.11 Mobile Bottom Navigation Bar
-- Fixed at bottom on screens < 768px
+- Fixed at bottom on screens< 768px
 - 5 Icons (using Lucide React icons):
   - Home (Dashboard)
-  - Services
-  - History (Transaction History)
+  - Services\n  - History (Transaction History)
   - Wallet (Fund Wallet)
   - Settings\n- Must be fully visible and functional
 
 ### 3.12 SIM Gateway Integration
 - Reserved SIM gateway interface
 - Placeholder functions for future integration
+- **NEW: Smart Port Routing System** (see section 3.23)
 
 ### 3.13 API Access Feature
 - 'API Access' menu in dashboard (visible only after login)
@@ -115,14 +112,15 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
   - api_secret: 64-character random string
   - Auto-save to users table
   - Display only once with copy button
--100% free Tier-3 pricing model
+- 100% free Tier-3 pricing model
 
 ### 3.14 API Pricing Strategy
 - Airtime: Cost +₦2-₦5 profit\n- Data bundles: Cost + ₦10-₦30 profit
 - Electricity/Cable TV: Cost + ₦20-₦50 profit
 - Examination PINs: Cost + ₦10-₦30 profit
-- Platform retains 70-90% profit, API users get small profit\n
-### 3.15 Public API Documentation Page - NEW & UPDATED
+- Platform retains 70-90% profit, API users get small profit
+
+### 3.15 Public API Documentation Page
 - **Route**: /api/docs (public access, no login required)
 - **File**: app/api/docs/page.tsx
 - **Design Style**: Paystack-level professional documentation
@@ -130,41 +128,41 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
   - Left sidebar navigation with smooth scrolling
   - Syntax-highlighted code blocks
   - Responsive design for mobile and desktop
-  - PWA-ready\n\n#### 3.15.1 Documentation Sections (Left Sidebar)
+  - PWA-ready\n
+#### 3.15.1 Documentation Sections (Left Sidebar)
 - Introduction
 - Authentication
-- Airtime
-- Data Bundles
+- Airtime\n- Data Bundles
 - Electricity Bills
-- Cable TV
-- Balance Check
-- Transaction History\n- Webhooks
+- Cable TV\n- Balance Check
+- Transaction History
+- Webhooks
 - Error Codes
 - Rate Limits
-
-#### 3.15.2 Hero Section at Top
-- Big headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever'
+\n#### 3.15.2 Hero Section at Top
+- Big headline: 'Power10,000+ websites with ZapNG API —100% Free Forever'
 - Subheadline explaining free tier benefits
 - Large orange CTA button: 'Get Your Free API Key →' (links to /login)
 - Visual elements showcasing API capabilities
 
 #### 3.15.3 Base URL & Authentication Section
 - Base URL: https://app.zap.ng/api/v1
-- Authentication method: Bearer Token\n- Header format: Authorization: Bearer sk_live_xxx
+- Authentication method: Bearer Token
+- Header format: Authorization: Bearer sk_live_xxx
 - Clear explanation of API key generation process
 
 #### 3.15.4 Code Samples for Every Endpoint
-Each API endpoint must include working code examples in 4 languages:
+Each API endpoint must include working code examples in4 languages:
 - **PHP (cURL)**: Complete cURL implementation
 - **Node.js (fetch/axios)**: Modern JavaScript examples
 - **Python (requests)**: Python requests library usage
 - **Laravel (Http facade)**: Laravel-specific implementation
-
-#### 3.15.5 Live 'Try It' Section
+\n#### 3.15.5 Live'Try It' Section
 - Interactive API testing interface (similar to Postman)
 - Developers can paste their API key\n- Test balance check endpoint live
 - Display real-time response
-- Copy response button\n
+- Copy response button
+
 #### 3.15.6 Webhook Documentation
 - Webhook signature verification code samples (PHP & Node.js)
 - Webhook payload structure
@@ -199,9 +197,9 @@ Each API endpoint must include working code examples in 4 languages:
 \n### 3.19 Auto-upgrade Path
 - Monitor API user monthly transaction volume
 - Auto-send upgrade email when monthly volume exceeds ₦5,000,000
-- Guide upgrade to Tier-2 for 2x profit\n
+- Guide upgrade to Tier-2 for2x profit\n
 ### 3.20 Settings Section - COMPLETE (4PAGES)
-Create4 complete pages under /settings:
+Create 4 complete pages under /settings:
 \n#### 3.20.1 Change Transaction PIN(/settings/change-pin)
 - Current PIN verification
 - 4-digit new PIN input
@@ -243,19 +241,99 @@ Create4 complete pages under /settings:
 - Logout (bottom, red button)
 - All navigation buttons must be fully visible and functional
 
-### 3.22 Telco Branding Implementation - APPLIED EVERYWHERE
-\n#### 3.22.1Airtime Page
-- 4 big cards with network branding:\n  - MTN: Yellow background + MTN logo
+### 3.22 AI Pricing Oracle - **NEW KILLER FEATURE #1**
+- **Function**: Automated telco rate monitoring and price drop alerts
+- **Execution**: Vercel Cron job running every 5 minutes
+- **Logic**:
+  - Fetch current telco rates from all networks (MTN, Airtel, Glo, 9mobile)
+  - Compare against7-day rolling average stored in database
+  - Detect price drops >₦50 for any service
+  - Trigger push notification to all active users
+  - Display orange banner on dashboard with price drop details
+- **Database Table**: `price_history`
+  - Fields: id, network, service_type, price, timestamp
+- **Banner Display**:
+  - Position: Top of dashboard, below header
+  - Style: Orange background with white text
+  - Content: 'Price Alert: MTN 2GB data dropped by₦80! Buy now and save.'
+  - Dismissible with 'X' button
+- **Environment Variables**:
+  - CRON_SECRET (for securing cron endpoint)
+  - PRICE_DROP_THRESHOLD=50 (minimum drop amount in Naira)
+\n### 3.23 Smart Port Routing (Auto-failover) - **NEW KILLER FEATURE #2**
+- **Function**: Intelligent SIM port selection based on real-time success rates
+- **Logic**:
+  - Track success/failure rate for each SIM port (Port 1-15)
+  - Calculate success rate based on last 100 transactions per port
+  - When processing new transaction:\n    1. Select port with highest success rate (>98%)
+    2. If primary port fails, automatically fallback to next best port
+    3. Fallback chain: Port 1 → Port 8 → Port 15 → Port 3 (configurable)
+  - Update port statistics in real-time after each transaction
+- **Database Table**: `port_statistics`
+  - Fields: port_number, total_transactions, successful_transactions, success_rate, last_updated
+- **Admin Dashboard Widget**:
+  - Display all ports with color-coded success rates
+  - Green: >98%, Yellow: 90-98%, Red: <90%
+  - Show last 100 transactions per port
+- **Fallback Configuration**:
+  - Stored in database table `port_fallback_config`
+  - Admin can customize fallback order
+- **Implementation File**: lib/smart-port-router.ts
+
+### 3.24 Pidgin AI Chat Assistant - **NEW KILLER FEATURE #3**
+- **Function**: In-app AI chatbot supporting Pidgin English commands
+- **UI Component**:
+  - Floating chat bubble (bottom-right corner)
+  - Orange circular button with chat icon
+  - Click to expand chat interface
+  - Minimizable and draggable
+- **Supported Commands**:
+  - 'Give me 2GB Airtel' → Initiates data purchase flow
+  - 'Fund wallet50k Paystack' → Opens wallet recharge with Paystack pre-selected
+  - 'Check my profit today' → Returns today's profit summary
+  - 'Show my balance' → Displays current wallet balance\n  - 'Buy MTN airtime 1000naira' → Initiates airtime purchase
+  - 'Wetin be my transaction history?' → Opens transaction history page
+- **AI Provider**: Grok API or OpenAI gpt-4o-mini
+- **Implementation**:
+  - API Route: /api/ai-chat
+  - Component: components/pidgin-chat-assistant.tsx
+  - Context-aware: Understands user's current page and wallet balance
+  - Natural language processing for Pidgin and English
+- **Environment Variables**:
+  - GROK_API_KEY or OPENAI_API_KEY\n  - AI_MODEL=grok-beta or gpt-4o-mini
+- **Chat History**: Store last 10 messages per user in database
+
+### 3.25 Predictive Analytics - **NEW KILLER FEATURE #4**
+- **Function**: Wallet depletion prediction and proactive top-up recommendations
+- **Dashboard Widget**:
+  - Position: Below statistics cards on dashboard
+  - Style: Glowing card with orange accent
+  - Content Example: 'You'll run out of wallet in 6 hours — recommended top-up: ₦350,000'
+- **Prediction Logic**:
+  - Analyze last 30 days of transaction data
+  - Calculate average daily spend\n  - Factor in day-of-week patterns (weekends vs weekdays)
+  - Predict depletion time based on current balance and spending rate
+  - Recommend top-up amount = 3days of average spend
+- **Alert Triggers**:
+  - Show widget when predicted depletion < 12 hours
+  - Send email notification when predicted depletion < 24 hours
+  - Push notification when predicted depletion < 6 hours
+- **Database Table**: `spending_analytics`
+  - Fields: user_id, date, total_spend, transaction_count, day_of_week\n- **Implementation File**: lib/predictive-analytics.ts
+- **Cron Job**: Run prediction calculation every hour via Vercel Cron
+
+### 3.26 Telco Branding Implementation - APPLIED EVERYWHERE
+\n#### 3.26.1 Airtime Page\n- 4 big cards with network branding:\n  - MTN: Yellow background + MTN logo
   - Airtel: Red background + Airtel logo
   - Glo: Green background + Glo logo
-  - 9mobile: Green background + 9mobile logo\n\n#### 3.22.2 Data Page
+  - 9mobile: Green background + 9mobile logo
+\n#### 3.26.2 Data Page
 - Same 4 colored cards with network logo
 - Plan list displayed inside each card
-\n#### 3.22.3 Transaction History
-- Show network logo + brand color on each transaction row
-\n### 3.23 Professional Polish Features - FINAL IMPLEMENTATION
+\n#### 3.26.3 Transaction History\n- Show network logo + brand color on each transaction row
+\n### 3.27 Professional Polish Features - FINAL IMPLEMENTATION
 
-#### 3.23.1 Toast Notifications
+#### 3.27.1 Toast Notifications
 - Display for EVERY action (success, error, loading)
 - Consistent styling across platform
 - Must appear on all operations:\n  - Login/Logout
@@ -263,29 +341,31 @@ Create4 complete pages under /settings:
   - Service purchases
   - Settings updates
   - API key generation
+  - AI chat interactions
 
-#### 3.23.2 Loading States
+#### 3.27.2 Loading States
 - Loading spinners on all buttons during submission
 - Loading spinners on all forms during processing
 - Page loading indicators
 
-#### 3.23.3 Navigation Enhancement
+#### 3.27.3 Navigation Enhancement
 - Auto scroll to top after every navigation
 - Smooth transitions between pages
-\n#### 3.23.4 API Key Generation
+\n#### 3.27.4 API Key Generation
 - Must work 100% reliably
 - Proper error handling
 - Success confirmation with toast
 
-### 3.24 Homepage Enhancement - NEW
-- **Route**: / (app/page.tsx)
-- **Hero Section**: \n  - Big headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever'
-  - Subheadline explaining platform benefits
+### 3.28 Homepage Enhancement\n- **Route**: / (app/page.tsx)
+- **Hero Section**:
+  - Big headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever + AI-Powered'
+  - Subheadline explaining platform benefits and AI features
   - Large orange CTA button: 'Get Your Free API Key →' (links to /login)
-  - Secondary CTA: 'View API Documentation →' (links to /api/docs)\n- Visual showcase of platform features
+  - Secondary CTA: 'View API Documentation →' (links to /api/docs)
+- Visual showcase of platform features including AI capabilities
 - Trust indicators (transaction volume, user count, etc.)
 
-## 4. Technology Stack
+##4. Technology Stack
 
 ### 4.1 Frontend Framework
 - Next.js 15 App Router
@@ -293,12 +373,15 @@ Create4 complete pages under /settings:
 - Tailwind CSS
 - Shadcn/ui component library
 - Lucide React icons
-
-### 4.2 Backend & Database
-- Drizzle ORM
-- Supabase PostgreSQL
+\n### 4.2 Backend & Database
+- Drizzle ORM\n- Supabase PostgreSQL
 \n### 4.3 Authentication System
-- NextAuth v5\n\n### 4.4 Prohibited Technologies
+- NextAuth v5\n\n### 4.4 AI Integration - **NEW**
+- Grok API or OpenAI gpt-4o-mini for Pidgin chat assistant
+- Vercel Cron for automated AI tasks
+- Upstash Redis (optional) for caching AI responses
+
+### 4.5 Prohibited Technologies
 - Do NOT use: Stripe, Clerk, Prisma, Firebase\n\n## 5. Database Schema Updates
 
 ### 5.1 users Table - New Fields
@@ -309,20 +392,48 @@ Create4 complete pages under /settings:
 - bank_name - Bank name
 - account_number - Bank account number
 - account_name - Account holder name
-\n### 5.2 New api_requests Table
-- For API rate limiting tracking
+\n### 5.2 api_requests Table\n- For API rate limiting tracking
 - Records request time, user ID, endpoint, etc.
+
+### 5.3 price_history Table - **NEW**
+- id (primary key)
+- network (MTN, Airtel, Glo, 9mobile)
+- service_type (airtime, data, etc.)
+- price (decimal)
+- timestamp (datetime)
+\n### 5.4 port_statistics Table - **NEW**
+- port_number (1-15)
+- total_transactions (integer)
+- successful_transactions (integer)
+- success_rate (decimal, calculated)\n- last_updated (timestamp)
+
+### 5.5 port_fallback_config Table - **NEW**
+- id (primary key)
+- primary_port (integer)
+- fallback_order (JSON array: [8, 15, 3])\n- updated_at (timestamp)
+
+### 5.6 spending_analytics Table - **NEW**
+- user_id (foreign key)
+- date (date)
+- total_spend (decimal)
+- transaction_count (integer)
+- day_of_week (string)
+\n### 5.7 chat_history Table - **NEW**\n- user_id (foreign key)
+- message (text)
+- role (user/assistant)
+- timestamp (datetime)
 
 ## 6. Deliverable Files Checklist - COMPLETE IMPLEMENTATION
 
 ### 6.1 Database Schema Files
 - Drizzle schema definitions
-- Tables: users, wallets, transactions, services, gateways, api_requests
-- Drizzle migration files (including users table updates and api_requests table creation)
-\n### 6.2 Wallet Recharge Page
+- Tables: users, wallets, transactions, services, gateways, api_requests, price_history, port_statistics, port_fallback_config, spending_analytics, chat_history
+- Drizzle migration files (including all new AI-related tables)
+
+### 6.2 Wallet Recharge Page
 - 4 payment gateway buttons (Monnify, Paystack, Flutterwave, Squad)
 \n### 6.3 Service Pages
-- Airtime recharge page (with official network logos and colors -4 big cards)
+- Airtime recharge page (with official network logos and colors - 4 big cards)
 - Data bundle purchase page (with official network logos and colors - 4 big cards)
 - Electricity payment page (including YOLA disco)\n- Cable TV subscription page (with DSTV, GOtv, Startimes official logos)
 - Betting wallet top-up page\n- Examination PIN purchase page (with WAEC, NECO, NABTEB options)
@@ -332,14 +443,14 @@ Create4 complete pages under /settings:
 - API Access menu page\n- One-click API Key generation (100% functional - MUST WORK)
 - API key display and management interface (show once, provide copy button)
 - Webhook URL configuration interface
-\n### 6.5 Public API Documentation Page - NEW & COMPLETE
+\n### 6.5 Public API Documentation Page
 - **File**: app/api/docs/page.tsx
 - **Public Route**: /api/docs (no login required)
 - **Features**:
   - Paystack-level professional design
   - Left sidebar navigation with all sections
-  - Syntax-highlighted code blocks for4 languages (PHP, Node.js, Python, Laravel)
-  - Live 'Try It' interactive testing section
+  - Syntax-highlighted code blocks for4languages (PHP, Node.js, Python, Laravel)
+  - Live'Try It' interactive testing section
   - Complete endpoint documentation with request/response examples
   - Webhook signature verification code samples
   - Full error codes table
@@ -347,60 +458,69 @@ Create4 complete pages under /settings:
   - Mobile responsive and PWA-ready
   - Big orange CTA button: 'Get Your Free API Key →'\n
 ### 6.6 API Route Files
-- POST /api/v1/airtime route
-- POST /api/v1/data route
-- POST /api/v1/electricity route
-- POST /api/v1/cable route
-- POST /api/v1/exam route
-- GET /api/v1/balance route
-- GET /api/v1/transactions route
+- POST /api/v1/airtime route\n- POST /api/v1/data route
+- POST /api/v1/electricity route\n- POST /api/v1/cable route
+- POST /api/v1/exam route\n- GET /api/v1/balance route
+- GET /api/v1/transactions route\n- **NEW**: POST /api/ai-chat route (Pidgin chat assistant)
+- **NEW**: GET /api/cron/price-oracle route (AI pricing oracle)
+- **NEW**: GET /api/cron/predictive-analytics route (wallet prediction)
 \n### 6.7 Webhook Routes
 - Monnify webhook handler route
 - Paystack webhook handler route
 - Flutterwave webhook handler route
 - Squad webhook handler route
 - API user webhook push route
-
-### 6.8 Settings Pages - ALL4 COMPLETE PAGES
+\n### 6.8 Settings Pages - ALL4 COMPLETE PAGES
 - Change Transaction PIN page (/settings/change-pin) - COMPLETE
 - Change Password page (/settings/change-password) - COMPLETE
 - Update Profile page (/settings/update-profile) - includes bank account form - COMPLETE
 - My Pricing / Margins page (/settings/pricing) - COMPLETE (includes exam PIN markup)
 \n### 6.9 Transaction Success Page
 - Route: /success/[id]
-- Big green checkmark + 'Transaction Successful!' message
-- Show all transaction details
-- 'Share on WhatsApp' button (pre-filled message)
-- 'Back to Dashboard' button
-
+- Big green checkmark +'Transaction Successful!' message
+- Show all transaction details\n- 'Share on WhatsApp' button (pre-filled message)
+- 'Back to Dashboard' button\n
 ### 6.10 Dashboard Page
 - Real-time last 5 transactions feed (auto-refresh every 10s)
-- 4 glowing statistic cards with orange glow animations:\n  - Today's Sales
-  - This Month
-  - Total Users
+- 4 glowing statistic cards with orange glow animations:\n  - Today's Sales\n  - This Month\n  - Total Users
   - Wallet Balance
 - Quick service access cards
-\n### 6.11 Header Component
+- **NEW**: AI Predictive Analytics Widget
+- **NEW**: AI Pricing Alert Banner (when price drops detected)
+
+### 6.11 Header Component
 - Top-right section with username greeting ('Hello, Solomon')
 - Bold orange wallet balance display
 - Red logout button with icon
 - Low balance banner (sticky, red) when balance < ₦5,000
 
 ### 6.12 Mobile Bottom Navigation Component
-- Fixed bottom navigation for screens < 768px
-- 5 navigation items with Lucide React icons\n- Must be fully visible and functional
-\n### 6.13 SIM Gateway Placeholder File
+- Fixed bottom navigation for screens< 768px
+- 5 navigation items with Lucide React icons
+- Must be fully visible and functional
+
+### 6.13 SIM Gateway Files
 - File path: lib/gateway.ts
 - Functions:\n  - sendAirtime(network, phone, amount, port)\n  - sendData(network, phone, planCode, port)
   - payElectricity(meterNumber, amount, disco, port)
   - payCable(subscriptionId, amount, provider, port)
   - buyExamPin(examBody, quantity, port)
-\n### 6.14 API Rate Limiting Middleware
+- **NEW**: lib/smart-port-router.ts (Smart Port Routing logic)
+\n### 6.14 AI Feature Implementation Files - **NEW**
+- **lib/ai-pricing-oracle.ts**: Price monitoring and alert logic
+- **lib/smart-port-router.ts**: Intelligent port selection algorithm
+- **components/pidgin-chat-assistant.tsx**: Floating chat bubble component
+- **lib/predictive-analytics.ts**: Wallet depletion prediction logic
+- **app/api/ai-chat/route.ts**: AI chat API endpoint
+- **app/api/cron/price-oracle/route.ts**: Cron job for price monitoring
+- **app/api/cron/predictive-analytics/route.ts**: Cron job for wallet prediction
+
+### 6.15 API Rate Limiting Middleware
 - Rate limit checking logic
 - Request tracking based on api_requests table
-\n### 6.15 Auto-upgrade Email Template
-- Upgrade reminder email for monthly volume > ₦5M
-- Guide users to upgrade to Tier-2\n\n### 6.16 Brand Asset Files
+\n### 6.16 Auto-upgrade Email Template
+- Upgrade reminder email for monthly volume >₦5M
+- Guide users to upgrade to Tier-2\n\n### 6.17 Brand Asset Files
 - /public/logos folder\n- Official logo files:\n  - mtn-logo.png
   - airtel-logo.png
   - glo-logo.png\n  - 9mobile-logo.png
@@ -410,54 +530,62 @@ Create4 complete pages under /settings:
   - waec-logo.png
   - neco-logo.png
   - nabteb-logo.png
-\n### 6.17 Configuration Files
+\n### 6.18 Configuration Files
 - .env.example file with all required environment variables
 - New environment variables:
   - API_RATE_LIMIT=500
   - API_WEBHOOK_SECRET_LENGTH=32
-\n### 6.18 PWA Configuration
+  - **GROK_API_KEY** or **OPENAI_API_KEY**
+  - **AI_MODEL**=grok-beta or gpt-4o-mini
+  - **CRON_SECRET** (for securing cron endpoints)
+  - **PRICE_DROP_THRESHOLD**=50
+\n### 6.19 PWA Configuration
 - PWA manifest file
 - Service worker file
 - Mobile bottom navigation configuration
 
-### 6.19 Toast Notification System - COMPLETE
+### 6.20 Toast Notification System - COMPLETE
 - Toast component for all actions
 - Success, error, and loading states
-- Consistent styling\n- Must appear on EVERY action
+- Consistent styling\n- Must appear on EVERY action including AI interactions
 
-### 6.20 Loading Spinner Components - COMPLETE
+### 6.21 Loading Spinner Components - COMPLETE
 - Button loading states
 - Form loading states
 - Page loading states
 
-### 6.21 Navigation Enhancement - COMPLETE
+### 6.22 Navigation Enhancement - COMPLETE
 - Auto scroll to top after every navigation
 - Smooth page transitions
-\n### 6.22 Sidebar Navigation\n- All navigation buttons must be fully visible
+\n### 6.23 Sidebar Navigation\n- All navigation buttons must be fully visible
 - Exact menu order as specified in3.21
 - Dropdown functionality for Settings menu
 
-### 6.23 Homepage File - UPDATED
+### 6.24 Homepage File - UPDATED
 - **File**: app/page.tsx
 - **Hero Section**:
-  - Headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever'
+  - Headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever + AI-Powered'
   - Large orange CTA: 'Get Your Free API Key →' (links to /login)
   - Secondary CTA: 'View API Documentation →' (links to /api/docs)
-- Feature showcase\n- Trust indicators
+- Feature showcase including AI capabilities
+- Trust indicators\n
+### 6.25 Vercel Cron Configuration - **NEW**
+- vercel.json file with cron job definitions:\n  - AI Pricing Oracle: Runs every 5 minutes
+  - Predictive Analytics: Runs every hour\n- Cron endpoints secured with CRON_SECRET
 
-### 6.24 Deployment Documentation
+### 6.26 Deployment Documentation
 - Vercel deployment instructions
 - Supabase configuration guide
 - API service deployment guide
-
+- **NEW**: AI features setup guide (API keys, cron jobs)\n
 ## 7. Localization Requirements
 
 ### 7.1 Regional Settings
 - Target Market: Nigeria only
-- Currency: Naira (₦)
-- Phone Number Format: Nigerian standard format
+- Currency: Naira (₦)\n- Phone Number Format: Nigerian standard format
 - Electricity Company Codes: Use real disco codes (including YOLA)
 - Examination Bodies: WAEC, NECO, NABTEB, and other major boards
+- **Language Support**: English and Pidgin English (for AI chat assistant)
 
 ## 8. Design Style\n
 ### 8.1 Color Scheme
@@ -472,6 +600,7 @@ Create4 complete pages under /settings:
 - Animation Effects: Subtle transition animations and loading spinners on all actions
 - Toast notifications for every action
 - Code Blocks: Syntax highlighting with dark theme for API documentation
+- **AI Chat Bubble**: Floating orange circular button with smooth expand/collapse animation
 
 ### 8.3 Overall Layout
 - Card-based layout with clear service module separation
@@ -480,17 +609,20 @@ Create4 complete pages under /settings:
 - Mobile bottom navigation bar: Dashboard, Services, History, Wallet, Settings
 - API documentation page uses Paystack-level professional design with left sidebar navigation, syntax-highlighted code blocks, and interactive testing section
 - Auto scroll to top after every navigation
-- All sidebar navigation buttons must be fully visible\n
+- All sidebar navigation buttons must be fully visible\n- **AI Features Integration**: Seamlessly integrated into existing UI without cluttering
+
 ## 9. Deployment Requirements
 
 ### 9.1 Deployment Timeline
-- All files can be deployed within 2 hours\n- Code is ready to use, no additional configuration needed
+- All files including AI features can be deployed within 3 hours
+- Code is ready to use, minimal configuration needed
 - Launch-ready for1,000 resellers next week
 - API documentation page ready to share on Twitter, WhatsApp, and Nairaland immediately
+- **AI features live and operational from day one**
 
 ### 9.2 Deployment Platform
-- Frontend: Vercel\n- Database: Supabase
-\n## 10. Business Objectives
+- Frontend: Vercel (with Cron jobs enabled)
+- Database: Supabase\n- AI Provider: Grok API or OpenAI\n\n## 10. Business Objectives
 
 ### 10.1 Growth Strategy
 - Attract 10,000+ small websites through free API service
@@ -498,27 +630,53 @@ Create4 complete pages under /settings:
 - Rapidly capture Nigerian VTU market using'free' strategy
 - Launch to 1,000 resellers next week
 - Share API documentation on social media and developer communities
-
-### 10.2 Revenue Model
+- **Differentiate with AI features**: Position as the smartest VTU platform in Africa
+\n### 10.2 Revenue Model
 - Platform retains 70-90% profit\n- API users receive small profit incentive
 - High-volume users automatically guided to upgrade to higher profit tiers
-\n## 11. Implementation Priority
+\n### 10.3 AI-Driven Competitive Advantage - **NEW**
+- **AI Pricing Oracle**: Helps resellers maximize profit by buying at optimal times
+- **Smart Port Routing**: Ensures99%+ transaction success rate
+- **Pidgin Chat Assistant**: Makes platform accessible to non-technical users
+- **Predictive Analytics**: Prevents service disruption due to wallet depletion
 
-**FINAL VERSION - NO PHASES, NO EXCUSES**
+## 11. Implementation Priority
 
-All features must be implemented immediately in one go. This is the FINAL version before launch. Every single feature listed above must be 100% functional:\n
+**FINAL VERSION WITH AI - NO PHASES, NO EXCUSES**
+
+All features including4 AI modules must be implemented immediately in one go. This is the FINAL version before launch. Every single feature listed above must be 100% functional:\n
+### Core Features (Already Implemented)
 1. Header with username, balance, and logout button
 2. All4 Settings pages fully functional
 3. Mobile bottom navigation bar
 4. Dashboard overhaul with real-time transactions
 5. Transaction success page with WhatsApp sharing
-6. Reorganized sidebar menu\n7. Telco branding on all service pages
+6. Reorganized sidebar menu
+7. Telco branding on all service pages
 8. Toast notifications on every action
 9. Loading spinners on all buttons/forms
 10. Auto scroll to top on navigation
-11. API key generation working 100%
+11. API key generation working100%
 12. All navigation buttons visible
 13. YOLA electricity disco added
 14. Examination PIN service fully implemented
-15. **Public API Documentation Page (/api/docs) - Paystack-level design with left sidebar,4-language code samples, live testing, and complete documentation** - NEW\n16. **Homepage hero section with API promotion and CTA buttons** - NEW
-\nZapNG must look and feel like the biggest VTU platform in Nigeria TODAY. Launch-ready for 1,000 resellers next week. API documentation ready to share on Twitter, WhatsApp, and Nairaland tonight.
+15. Public API Documentation Page(/api/docs) - Paystack-level design
+16. Homepage hero section with API promotion
+\n### NEW AI Features (Must Be Live)
+17. **AI Pricing Oracle** - Vercel Cron running every 5 mins, price drop alerts working
+18. **Smart Port Routing** - Auto-failover logic operational, port statistics tracking live
+19. **Pidgin AI Chat Assistant** - Floating chat bubble functional, Grok/OpenAI integration complete
+20. **Predictive Analytics** - Dashboard widget showing wallet depletion predictions, hourly cron job active
+\n### AI Implementation Checklist
+- [ ] Database tables created: price_history, port_statistics, port_fallback_config, spending_analytics, chat_history
+- [ ] Vercel cron jobs configured in vercel.json
+- [ ] Environment variables set: GROK_API_KEY/OPENAI_API_KEY, AI_MODEL, CRON_SECRET, PRICE_DROP_THRESHOLD\n- [ ] AI pricing oracle cron endpoint secured and tested
+- [ ] Smart port router integrated into all transaction flows
+- [ ] Pidgin chat assistant UI component deployed
+- [ ] Predictive analytics widget visible on dashboard
+- [ ] All AI features tested with real data
+\n**ZapNG must be the smartest, most advanced VTU platform in Nigeria TODAY. Launch-ready for 1,000 resellers next week. API documentation + AI features ready to dominate Twitter, WhatsApp, and Nairaland tonight.**
+
+## 12. Reference Images
+
+- Screenshot_20251128-092623.png: Error message showing missing'api_enabled_at' column in profiles table schema. This indicates a database schema issue that needs to be resolved by adding the missing column to the profiles table or updating the code to remove references to this non-existent column.
