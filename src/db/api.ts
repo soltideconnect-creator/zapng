@@ -746,3 +746,6 @@ export const getTransactionLogs = async (userId: string, limit = 100): Promise<T
   if (error) throw error;
   return Array.isArray(data) ? data : [];
 };
+
+// Edge Function APIs
+export { callAIChat, callPricingOracle, callEdgeFunction, fetchEdgeFunction } from '@/lib/edge-functions';
