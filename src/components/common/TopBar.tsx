@@ -81,7 +81,7 @@ const TopBar = () => {
       )}
 
       {/* Top Bar */}
-      <div className="flex items-center justify-between px-6 py-4 bg-card border-b border-border">
+      <div className="hidden xl:flex items-center justify-between px-6 py-4 bg-card border-b border-border">
         <div className="flex-1" />
         
         <div className="flex items-center gap-6">

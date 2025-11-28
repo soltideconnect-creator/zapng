@@ -76,7 +76,7 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="flex bg-card border-r border-border h-screen sticky top-0 flex-col transition-all duration-300 shadow-lg w-64 z-40">
+    <div className="hidden xl:flex bg-card border-r border-border h-screen sticky top-0 flex-col transition-all duration-300 shadow-lg w-64 z-40">
       {/* Header */}
       <div className="p-4 border-b border-border flex items-center justify-between bg-gradient-to-r from-primary to-primary-glow">
         <Link to="/" className="flex items-center gap-2">
