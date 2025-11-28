@@ -5,6 +5,8 @@ import Airtime from './pages/Airtime';
 import Data from './pages/Data';
 import Transactions from './pages/Transactions';
 import Admin from './pages/Admin';
+import APIAccess from './pages/APIAccess';
+import APIDocs from './pages/APIDocs';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -46,6 +48,12 @@ const routes: RouteConfig[] = [
     visible: true
   },
   {
+    name: 'API Access',
+    path: '/api-access',
+    element: <APIAccess />,
+    visible: true
+  },
+  {
     name: 'Admin',
     path: '/admin',
     element: <Admin />,
@@ -55,6 +63,12 @@ const routes: RouteConfig[] = [
     name: 'Login',
     path: '/login',
     element: <Login />,
+    visible: false
+  },
+  {
+    name: 'API Docs',
+    path: '/api/docs',
+    element: <APIDocs />,
     visible: false
   }
 ];

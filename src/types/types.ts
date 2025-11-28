@@ -38,6 +38,11 @@ export interface Profile {
   phone: string | null;
   full_name: string | null;
   role: UserRole;
+  api_key: string | null;
+  api_secret_hash: string | null;
+  is_api_user: boolean;
+  webhook_url: string | null;
+  api_enabled_at: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -105,5 +110,90 @@ export interface CablePlan {
   price: number;
   plan_code: string;
   is_active: boolean;
+  created_at: string;
+}
+
+// API-related types
+export type WebhookStatus = 'pending' | 'delivered' | 'failed';
+
+export interface APIRequest {
+  id: string;
+  user_id: string;
+  endpoint: string;
+  method: string;
+  status_code: number | null;
+  ip_address: string | null;
+  user_agent: string | null;
+  created_at: string;
+}
+
+export interface APIWebhook {
+  id: string;
+  user_id: string;
+  transaction_id: string;
+  webhook_url: string;
+  payload: Record<string, any>;
+  status: WebhookStatus;
+  attempts: number;
+  last_attempt_at: string | null;
+  delivered_at: string | null;
+  error_message: string | null;
+  created_at: string;
+}
+
+export interface APIStats {
+  total_requests: number;
+  requests_today: number;
+  requests_this_hour: number;
+  success_rate: number;
+  most_used_endpoint: string | null;
+}
+
+export interface APICredentials {
+  api_key: string;
+  api_secret: string;
+}
+
+// API Request/Response types
+export interface APIAirtimeRequest {
+  network: NetworkProvider;
+  phone: string;
+  amount: number;
+}
+
+export interface APIDataRequest {
+  network: NetworkProvider;
+  phone: string;
+  plan_code: string;
+}
+
+export interface APIElectricityRequest {
+  disco: ElectricityProvider;
+  meter_number: string;
+  amount: number;
+  meter_type: 'prepaid' | 'postpaid';
+}
+
+export interface APICableRequest {
+  provider: CableTVProvider;
+  smartcard_number: string;
+  plan_code: string;
+}
+
+export interface APIResponse<T = any> {
+  success: boolean;
+  message: string;
+  data?: T;
+  error?: string;
+}
+
+export interface APITransactionResponse {
+  transaction_id: string;
+  reference: string;
+  status: TransactionStatus;
+  amount: number;
+  fee: number;
+  total_amount: number;
+  recipient: string;
   created_at: string;
 }

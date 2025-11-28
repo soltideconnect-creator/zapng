@@ -344,3 +344,161 @@ export const calculatePriceWithMargin = async (
   const marginAmount = (basePrice * margin.margin_percentage) / 100;
   return Math.ceil(basePrice + marginAmount);
 };
+
+// API Access APIs
+export const generateAPICredentials = async (userId: string): Promise<{
+  api_key: string;
+  api_secret: string;
+}> => {
+  const { generateAPIKey, generateAPISecret, hashAPISecret } = await import('@/lib/api-utils');
+  
+  const apiKey = generateAPIKey();
+  const apiSecret = generateAPISecret();
+  const apiSecretHash = await hashAPISecret(apiSecret);
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({
+      api_key: apiKey,
+      api_secret_hash: apiSecretHash,
+      is_api_user: true,
+      api_enabled_at: new Date().toISOString()
+    })
+    .eq('id', userId);
+
+  if (error) throw error;
+
+  return { api_key: apiKey, api_secret: apiSecret };
+};
+
+export const regenerateAPICredentials = async (userId: string): Promise<{
+  api_key: string;
+  api_secret: string;
+}> => {
+  return generateAPICredentials(userId);
+};
+
+export const revokeAPIAccess = async (userId: string): Promise<void> => {
+  const { error } = await supabase
+    .from('profiles')
+    .update({
+      api_key: null,
+      api_secret_hash: null,
+      is_api_user: false,
+      webhook_url: null
+    })
+    .eq('id', userId);
+
+  if (error) throw error;
+};
+
+export const updateWebhookURL = async (userId: string, webhookUrl: string | null): Promise<void> => {
+  const { error } = await supabase
+    .from('profiles')
+    .update({ webhook_url: webhookUrl })
+    .eq('id', userId);
+
+  if (error) throw error;
+};
+
+export const getAPIStats = async (userId: string): Promise<{
+  total_requests: number;
+  requests_today: number;
+  requests_this_hour: number;
+  success_rate: number;
+  most_used_endpoint: string | null;
+}> => {
+  const { data, error } = await supabase
+    .rpc('get_api_stats', { p_user_id: userId });
+
+  if (error) throw error;
+  
+  return data?.[0] || {
+    total_requests: 0,
+    requests_today: 0,
+    requests_this_hour: 0,
+    success_rate: 0,
+    most_used_endpoint: null
+  };
+};
+
+export const getAPIRequests = async (
+  userId: string,
+  limit: number = 100
+): Promise<any[]> => {
+  const { data, error } = await supabase
+    .from('api_requests')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const checkRateLimit = async (userId: string): Promise<boolean> => {
+  const { data, error } = await supabase
+    .rpc('check_rate_limit', { p_user_id: userId, p_limit: 500 });
+
+  if (error) throw error;
+  return data === true;
+};
+
+export const logAPIRequest = async (
+  userId: string,
+  endpoint: string,
+  method: string,
+  statusCode: number,
+  ipAddress?: string,
+  userAgent?: string
+): Promise<string> => {
+  const { data, error } = await supabase
+    .rpc('log_api_request', {
+      p_user_id: userId,
+      p_endpoint: endpoint,
+      p_method: method,
+      p_status_code: statusCode,
+      p_ip_address: ipAddress || null,
+      p_user_agent: userAgent || null
+    });
+
+  if (error) throw error;
+  return data;
+};
+
+export const createWebhook = async (
+  userId: string,
+  transactionId: string,
+  webhookUrl: string,
+  payload: Record<string, any>
+): Promise<string> => {
+  const { data, error} = await supabase
+    .rpc('create_webhook', {
+      p_user_id: userId,
+      p_transaction_id: transactionId,
+      p_webhook_url: webhookUrl,
+      p_payload: payload
+    });
+
+  if (error) throw error;
+  return data;
+};
+
+export const authenticateAPIUser = async (apiKey: string, apiSecret: string): Promise<Profile | null> => {
+  const { hashAPISecret } = await import('@/lib/api-utils');
+  
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('api_key', apiKey)
+    .eq('is_api_user', true)
+    .maybeSingle();
+
+  if (error || !data) return null;
+
+  const secretHash = await hashAPISecret(apiSecret);
+  if (secretHash !== data.api_secret_hash) return null;
+
+  return data;
+};
