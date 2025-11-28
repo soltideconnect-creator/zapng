@@ -3,13 +3,17 @@ import { MessageCircle } from 'lucide-react';
 export default function WhatsAppButton() {
   const whatsappNumber = '2348012345678'; // Replace with actual support number
   const message = 'Hello ZapNG! I need help with...';
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  
+  const handleWhatsAppClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <a
-      href={whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`}
+      onClick={handleWhatsAppClick}
       className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20BA5A] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 group"
       aria-label="Chat on WhatsApp"
     >
