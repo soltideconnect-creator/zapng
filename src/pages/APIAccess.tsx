@@ -27,6 +27,7 @@ export default function APIAccess() {
   const [webhookUrl, setWebhookUrl] = useState<string>('');
   const [showSecret, setShowSecret] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [pageLoading, setPageLoading] = useState(true);
   const [stats, setStats] = useState<APIStats | null>(null);
   const [requests, setRequests] = useState<any[]>([]);
 
@@ -36,6 +37,7 @@ export default function APIAccess() {
 
   const loadProfile = async () => {
     try {
+      setPageLoading(true);
       const data = await getCurrentUserProfile();
       if (data) {
         setProfile(data);
@@ -49,6 +51,13 @@ export default function APIAccess() {
       }
     } catch (error) {
       console.error('Error loading profile:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to load profile. Please refresh the page.',
+        variant: 'destructive'
+      });
+    } finally {
+      setPageLoading(false);
     }
   };
 
@@ -71,25 +80,39 @@ export default function APIAccess() {
   };
 
   const handleGenerateKeys = async () => {
-    if (!profile) return;
+    if (!profile?.id) {
+      toast({
+        title: 'Error',
+        description: 'User profile not loaded. Please refresh the page.',
+        variant: 'destructive'
+      });
+      return;
+    }
     
     setLoading(true);
     try {
+      console.log('Generating API keys for user:', profile.id);
       const credentials = await generateAPICredentials(profile.id);
+      console.log('API keys generated successfully:', credentials.api_key);
+      
       setApiKey(credentials.api_key);
       setApiSecret(credentials.api_secret);
       setShowSecret(true);
       
       toast({
-        title: 'API Keys Generated',
+        title: 'API Keys Generated! 🎉',
         description: 'Your API credentials have been generated successfully. Save the secret now - it won\'t be shown again!'
       });
       
-      await loadProfile();
-    } catch (error) {
+      // Reload profile to update is_api_user flag
+      setTimeout(() => {
+        loadProfile();
+      }, 500);
+    } catch (error: any) {
+      console.error('Error generating API keys:', error);
       toast({
         title: 'Error',
-        description: 'Failed to generate API keys',
+        description: error.message || 'Failed to generate API keys. Please try again.',
         variant: 'destructive'
       });
     } finally {
@@ -194,6 +217,19 @@ export default function APIAccess() {
 
   const remainingRequests = stats ? 500 - (stats.requests_this_hour || 0) : 500;
   const usagePercentage = stats ? ((stats.requests_this_hour || 0) / 500) * 100 : 0;
+
+  if (pageLoading) {
+    return (
+      <div className="container mx-auto p-6 max-w-6xl">
+        <div className="flex items-center justify-center min-h-[400px]">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Loading API Access...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto p-6 max-w-6xl">

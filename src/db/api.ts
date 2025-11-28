@@ -74,6 +74,11 @@ export const getCurrentUserWallet = async (): Promise<Wallet | null> => {
   return getWallet(user.id);
 };
 
+export const getWalletBalance = async (): Promise<number> => {
+  const wallet = await getCurrentUserWallet();
+  return wallet?.balance || 0;
+};
+
 export const updateWalletBalance = async (
   userId: string,
   amount: number,

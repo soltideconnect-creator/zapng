@@ -7,6 +7,7 @@ import Transactions from './pages/Transactions';
 import Admin from './pages/Admin';
 import APIAccess from './pages/APIAccess';
 import APIDocs from './pages/APIDocs';
+import Settings from './pages/Settings';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -51,6 +52,12 @@ const routes: RouteConfig[] = [
     name: 'API Access',
     path: '/api-access',
     element: <APIAccess />,
+    visible: true
+  },
+  {
+    name: 'Settings',
+    path: '/settings',
+    element: <Settings />,
     visible: true
   },
   {

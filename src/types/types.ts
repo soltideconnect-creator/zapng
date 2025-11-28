@@ -38,6 +38,10 @@ export interface Profile {
   phone: string | null;
   full_name: string | null;
   role: UserRole;
+  bank_name: string | null;
+  account_number: string | null;
+  account_name: string | null;
+  transaction_pin: string | null;
   api_key: string | null;
   api_secret_hash: string | null;
   is_api_user: boolean;
