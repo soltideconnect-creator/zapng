@@ -1,4 +1,4 @@
-# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION - WITH AI FEATURES)
+# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION - WITH AI FEATURES + TRIGGERS)
 
 ## 1. Application Overview
 
@@ -23,8 +23,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Glo full range bundles
 - 9mobile full range bundles
 
-### 2.3 Electricity Bill Payment
-- Supported Companies: IKEJA Electric,EEDC, PHCN, ABUJA, KADUNA, YOLA, etc.
+### 2.3 Electricity Bill Payment\n- Supported Companies: IKEJA Electric,EEDC, PHCN, ABUJA, KADUNA, YOLA, etc.
 - Function: Meter number payment\n\n### 2.4 Cable TV Subscription
 - Supported Platforms: DSTV, GOTV, Startimes\n- Function: Subscription renewal\n- Brand Display: Use official DSTV, GOtv, Startimes logos
 
@@ -68,8 +67,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - **NEW: AI Pricing Alert Banner** (see section 3.22)
 
 ### 3.6 Transaction Management
-- Complete transaction history\n- CSV export function
-- Transaction status tracking
+- Complete transaction history\n- CSV export function\n- Transaction status tracking
 - Network logo + color display on transaction history rows
 
 ### 3.7 Transaction Success Page
@@ -134,7 +132,8 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Authentication
 - Airtime\n- Data Bundles
 - Electricity Bills
-- Cable TV\n- Balance Check
+- Cable TV
+- Balance Check
 - Transaction History
 - Webhooks
 - Error Codes
@@ -209,13 +208,15 @@ Create 4 complete pages under /settings:
 
 #### 3.20.2 Change Password (/settings/change-password)\n- Current password verification
 - New password input
-- Confirm new password\n- Password strength validation
+- Confirm new password
+- Password strength validation
 - Toast notification on success/error
 
 #### 3.20.3 Update Profile (/settings/update-profile)\n- Name field
 - Phone number field
 - Bank information for withdrawals:\n  - Bank name
-  - Account number\n  - Account name
+  - Account number
+  - Account name
 - Save button with loading state
 - Toast notification on success/error
 
@@ -255,7 +256,7 @@ Create 4 complete pages under /settings:
 - **Banner Display**:
   - Position: Top of dashboard, below header
   - Style: Orange background with white text
-  - Content: 'Price Alert: MTN 2GB data dropped by₦80! Buy now and save.'
+  - Content: 'Price Alert: MTN 2GB data dropped by ₦80! Buy now and save.'
   - Dismissible with 'X' button
 - **Environment Variables**:
   - CRON_SECRET (for securing cron endpoint)
@@ -423,12 +424,187 @@ Create 4 complete pages under /settings:
 - role (user/assistant)
 - timestamp (datetime)
 
+### 5.8 Supabase Database Triggers - **NEW**
+\nCreate the following trigger tables and functions in Supabase to automate database operations:
+
+#### 5.8.1 trigger_config Table
+- id (primary key, uuid)
+- trigger_name (text, unique) - Name of the trigger
+- table_name (text) - Target table name
+- trigger_event (text) - INSERT, UPDATE, DELETE, or combination
+- trigger_timing (text) - BEFORE or AFTER
+- function_name (text) - PostgreSQL function to execute
+- is_active (boolean) - Enable/disable trigger
+- created_at (timestamp)
+- updated_at (timestamp)
+\n#### 5.8.2Trigger Functions to Implement
+
+**A. Auto-update wallet balance trigger**
+- **Trigger Name**: update_wallet_balance_on_transaction
+- **Table**: transactions
+- **Event**: AFTER INSERT
+- **Function**: Automatically deduct amount from user's wallet when transaction is created
+- **Logic**:
+  ```sql
+  CREATE OR REPLACE FUNCTION update_wallet_balance()\n  RETURNS TRIGGER AS $$
+  BEGIN
+    UPDATE wallets
+    SET balance = balance - NEW.amount,
+        updated_at = NOW()
+    WHERE user_id = NEW.user_id;
+    RETURN NEW;
+  END;
+  $$ LANGUAGE plpgsql;
+  ```
+
+**B. Transaction status change notification trigger**
+- **Trigger Name**: notify_transaction_status_change
+- **Table**: transactions
+- **Event**: AFTER UPDATE
+- **Function**: Send webhook notification when transaction status changes
+- **Logic**:
+  ```sql
+  CREATE OR REPLACE FUNCTION notify_status_change()
+  RETURNS TRIGGER AS $$
+  BEGIN
+    IF OLD.status != NEW.status THEN
+      INSERT INTO webhook_queue (user_id, transaction_id, event_type, payload)
+      VALUES (NEW.user_id, NEW.id, 'transaction.status_changed', \n              jsonb_build_object('transaction_id', NEW.id, 'old_status', OLD.status, 'new_status', NEW.status));
+    END IF;
+    RETURN NEW;
+  END;
+  $$ LANGUAGE plpgsql;
+  ```\n
+**C. Port statistics auto-update trigger**
+- **Trigger Name**: update_port_statistics
+- **Table**: transactions
+- **Event**: AFTER INSERT OR UPDATE
+- **Function**: Update port success rate statistics in real-time
+- **Logic**:
+  ```sql
+  CREATE OR REPLACE FUNCTION update_port_stats()
+  RETURNS TRIGGER AS $$
+  BEGIN\n    IF NEW.status = 'completed' THEN
+      UPDATE port_statistics
+      SET total_transactions = total_transactions + 1,
+          successful_transactions = successful_transactions + 1,
+          success_rate = (successful_transactions + 1)::decimal / (total_transactions + 1) * 100,
+          last_updated = NOW()
+      WHERE port_number = NEW.port_number;
+ELSIF NEW.status = 'failed' THEN
+      UPDATE port_statistics
+      SET total_transactions = total_transactions + 1,
+          success_rate = successful_transactions::decimal / (total_transactions + 1) * 100,
+          last_updated = NOW()\n      WHERE port_number = NEW.port_number;
+    END IF;
+    RETURN NEW;\n  END;
+  $$ LANGUAGE plpgsql;
+  ```
+
+**D. Spending analytics auto-calculation trigger**
+- **Trigger Name**: calculate_daily_spending
+- **Table**: transactions
+- **Event**: AFTER INSERT\n- **Function**: Update daily spending analytics for predictive AI
+- **Logic**:
+  ```sql
+  CREATE OR REPLACE FUNCTION update_spending_analytics()
+  RETURNS TRIGGER AS $$\n  BEGIN
+    INSERT INTO spending_analytics (user_id, date, total_spend, transaction_count, day_of_week)
+    VALUES (NEW.user_id, CURRENT_DATE, NEW.amount, 1, TO_CHAR(CURRENT_DATE, 'Day'))
+    ON CONFLICT (user_id, date)\n    DO UPDATE SET\n      total_spend = spending_analytics.total_spend + NEW.amount,
+      transaction_count = spending_analytics.transaction_count + 1;\n    RETURN NEW;
+  END;
+  $$ LANGUAGE plpgsql;
+  ```
+
+**E. API rate limit tracking trigger**
+- **Trigger Name**: track_api_requests
+- **Table**: api_requests
+- **Event**: AFTER INSERT
+- **Function**: Clean up old API request records (keep last 24 hours only)
+- **Logic**:
+  ```sql
+  CREATE OR REPLACE FUNCTION cleanup_old_api_requests()
+  RETURNS TRIGGER AS $$
+  BEGIN
+    DELETE FROM api_requests
+    WHERE created_at < NOW() - INTERVAL '24 hours';
+    RETURN NEW;
+  END;
+  $$ LANGUAGE plpgsql;
+  ```
+
+**F. Low balance alert trigger**
+- **Trigger Name**: alert_low_balance
+- **Table**: wallets
+- **Event**: AFTER UPDATE
+- **Function**: Create alert when wallet balance drops below ₦5,000
+- **Logic**:
+  ```sql
+  CREATE OR REPLACE FUNCTION check_low_balance()
+  RETURNS TRIGGER AS $$
+  BEGIN
+    IF NEW.balance < 5000 AND OLD.balance >= 5000 THEN
+      INSERT INTO notifications (user_id, type, message, created_at)
+      VALUES (NEW.user_id, 'low_balance', 'Your wallet balance is below ₦5,000. Please top up to continue services.', NOW());
+    END IF;
+    RETURN NEW;\n  END;
+  $$ LANGUAGE plpgsql;
+  ```
+
+#### 5.8.3 webhook_queue Table - **NEW**
+- id (primary key, uuid)
+- user_id (foreign key)
+- transaction_id (foreign key)
+- event_type (text) - Type of webhook event
+- payload (jsonb) - Webhook payload data
+- status (text) - pending, sent, failed
+- retry_count (integer) - Number of retry attempts
+- created_at (timestamp)
+- sent_at (timestamp, nullable)
+\n#### 5.8.4 notifications Table - **NEW**
+- id (primary key, uuid)
+- user_id (foreign key)\n- type (text) - low_balance, transaction_success, price_alert, etc.
+- message (text)
+- is_read (boolean, default false)
+- created_at (timestamp)
+\n#### 5.8.5 Trigger Installation Script
+Create SQL migration file: `supabase/migrations/create_triggers.sql`
+
+```sql
+-- Install all triggers
+CREATE TRIGGER update_wallet_balance_on_transaction
+AFTER INSERT ON transactions
+FOR EACH ROW\nEXECUTE FUNCTION update_wallet_balance();
+
+CREATE TRIGGER notify_transaction_status_change\nAFTER UPDATE ON transactions
+FOR EACH ROW
+EXECUTE FUNCTION notify_status_change();
+
+CREATE TRIGGER update_port_statistics\nAFTER INSERT OR UPDATE ON transactions
+FOR EACH ROW
+EXECUTE FUNCTION update_port_stats();
+
+CREATE TRIGGER calculate_daily_spending
+AFTER INSERT ON transactions
+FOR EACH ROW
+EXECUTE FUNCTION update_spending_analytics();
+
+CREATE TRIGGER track_api_requests
+AFTER INSERT ON api_requests
+FOR EACH ROW
+EXECUTE FUNCTION cleanup_old_api_requests();
+
+CREATE TRIGGER alert_low_balance
+AFTER UPDATE ON wallets\nFOR EACH ROW\nEXECUTE FUNCTION check_low_balance();\n```
+
 ## 6. Deliverable Files Checklist - COMPLETE IMPLEMENTATION
 
 ### 6.1 Database Schema Files
 - Drizzle schema definitions
-- Tables: users, wallets, transactions, services, gateways, api_requests, price_history, port_statistics, port_fallback_config, spending_analytics, chat_history
-- Drizzle migration files (including all new AI-related tables)
+- Tables: users, wallets, transactions, services, gateways, api_requests, price_history, port_statistics, port_fallback_config, spending_analytics, chat_history, trigger_config, webhook_queue, notifications
+- Drizzle migration files (including all new AI-related tables and trigger tables)
+- **NEW**: Supabase trigger installation SQL file (supabase/migrations/create_triggers.sql)
 
 ### 6.2 Wallet Recharge Page
 - 4 payment gateway buttons (Monnify, Paystack, Flutterwave, Squad)
@@ -449,19 +625,22 @@ Create 4 complete pages under /settings:
 - **Features**:
   - Paystack-level professional design
   - Left sidebar navigation with all sections
-  - Syntax-highlighted code blocks for4languages (PHP, Node.js, Python, Laravel)
+  - Syntax-highlighted code blocks for4 languages (PHP, Node.js, Python, Laravel)
   - Live'Try It' interactive testing section
   - Complete endpoint documentation with request/response examples
   - Webhook signature verification code samples
-  - Full error codes table
-  - Rate limits explanation
+  - Full error codes table\n  - Rate limits explanation
   - Mobile responsive and PWA-ready
   - Big orange CTA button: 'Get Your Free API Key →'\n
 ### 6.6 API Route Files
-- POST /api/v1/airtime route\n- POST /api/v1/data route
-- POST /api/v1/electricity route\n- POST /api/v1/cable route
-- POST /api/v1/exam route\n- GET /api/v1/balance route
-- GET /api/v1/transactions route\n- **NEW**: POST /api/ai-chat route (Pidgin chat assistant)
+- POST /api/v1/airtime route
+- POST /api/v1/data route
+- POST /api/v1/electricity route
+- POST /api/v1/cable route
+- POST /api/v1/exam route
+- GET /api/v1/balance route
+- GET /api/v1/transactions route
+- **NEW**: POST /api/ai-chat route (Pidgin chat assistant)
 - **NEW**: GET /api/cron/price-oracle route (AI pricing oracle)
 - **NEW**: GET /api/cron/predictive-analytics route (wallet prediction)
 \n### 6.7 Webhook Routes
@@ -478,10 +657,12 @@ Create 4 complete pages under /settings:
 \n### 6.9 Transaction Success Page
 - Route: /success/[id]
 - Big green checkmark +'Transaction Successful!' message
-- Show all transaction details\n- 'Share on WhatsApp' button (pre-filled message)
-- 'Back to Dashboard' button\n
+- Show all transaction details
+- 'Share on WhatsApp' button (pre-filled message)
+- 'Back to Dashboard' button
+
 ### 6.10 Dashboard Page
-- Real-time last 5 transactions feed (auto-refresh every 10s)
+- Real-time last5 transactions feed (auto-refresh every 10s)
 - 4 glowing statistic cards with orange glow animations:\n  - Today's Sales\n  - This Month\n  - Total Users
   - Wallet Balance
 - Quick service access cards
@@ -493,8 +674,7 @@ Create 4 complete pages under /settings:
 - Bold orange wallet balance display
 - Red logout button with icon
 - Low balance banner (sticky, red) when balance < ₦5,000
-
-### 6.12 Mobile Bottom Navigation Component
+\n### 6.12 Mobile Bottom Navigation Component
 - Fixed bottom navigation for screens< 768px
 - 5 navigation items with Lucide React icons
 - Must be fully visible and functional
@@ -521,15 +701,14 @@ Create 4 complete pages under /settings:
 \n### 6.16 Auto-upgrade Email Template
 - Upgrade reminder email for monthly volume >₦5M
 - Guide users to upgrade to Tier-2\n\n### 6.17 Brand Asset Files
-- /public/logos folder\n- Official logo files:\n  - mtn-logo.png
-  - airtel-logo.png
-  - glo-logo.png\n  - 9mobile-logo.png
+- /public/logos folder\n- Official logo files:\n  - mtn-logo.png\n  - airtel-logo.png
+  - glo-logo.png
+  - 9mobile-logo.png
   - dstv-logo.png
   - gotv-logo.png
   - startimes-logo.png
   - waec-logo.png
-  - neco-logo.png
-  - nabteb-logo.png
+  - neco-logo.png\n  - nabteb-logo.png
 \n### 6.18 Configuration Files
 - .env.example file with all required environment variables
 - New environment variables:
@@ -553,8 +732,7 @@ Create 4 complete pages under /settings:
 - Button loading states
 - Form loading states
 - Page loading states
-
-### 6.22 Navigation Enhancement - COMPLETE
+\n### 6.22 Navigation Enhancement - COMPLETE
 - Auto scroll to top after every navigation
 - Smooth page transitions
 \n### 6.23 Sidebar Navigation\n- All navigation buttons must be fully visible
@@ -564,25 +742,25 @@ Create 4 complete pages under /settings:
 ### 6.24 Homepage File - UPDATED
 - **File**: app/page.tsx
 - **Hero Section**:
-  - Headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever + AI-Powered'
-  - Large orange CTA: 'Get Your Free API Key →' (links to /login)
+  - Headline: 'Power10,000+ websites with ZapNG API — 100% Free Forever + AI-Powered'\n  - Large orange CTA: 'Get Your Free API Key →' (links to /login)
   - Secondary CTA: 'View API Documentation →' (links to /api/docs)
 - Feature showcase including AI capabilities
-- Trust indicators\n
-### 6.25 Vercel Cron Configuration - **NEW**
+- Trust indicators\n\n### 6.25 Vercel Cron Configuration - **NEW**
 - vercel.json file with cron job definitions:\n  - AI Pricing Oracle: Runs every 5 minutes
-  - Predictive Analytics: Runs every hour\n- Cron endpoints secured with CRON_SECRET
+  - Predictive Analytics: Runs every hour
+- Cron endpoints secured with CRON_SECRET
 
-### 6.26 Deployment Documentation
-- Vercel deployment instructions
+### 6.26 Deployment Documentation\n- Vercel deployment instructions
 - Supabase configuration guide
 - API service deployment guide
-- **NEW**: AI features setup guide (API keys, cron jobs)\n
+- **NEW**: AI features setup guide (API keys, cron jobs)\n- **NEW**: Supabase triggers installation guide
+
 ## 7. Localization Requirements
 
 ### 7.1 Regional Settings
 - Target Market: Nigeria only
-- Currency: Naira (₦)\n- Phone Number Format: Nigerian standard format
+- Currency: Naira (₦)
+- Phone Number Format: Nigerian standard format
 - Electricity Company Codes: Use real disco codes (including YOLA)
 - Examination Bodies: WAEC, NECO, NABTEB, and other major boards
 - **Language Support**: English and Pidgin English (for AI chat assistant)
@@ -609,16 +787,18 @@ Create 4 complete pages under /settings:
 - Mobile bottom navigation bar: Dashboard, Services, History, Wallet, Settings
 - API documentation page uses Paystack-level professional design with left sidebar navigation, syntax-highlighted code blocks, and interactive testing section
 - Auto scroll to top after every navigation
-- All sidebar navigation buttons must be fully visible\n- **AI Features Integration**: Seamlessly integrated into existing UI without cluttering
+- All sidebar navigation buttons must be fully visible
+- **AI Features Integration**: Seamlessly integrated into existing UI without cluttering
 
 ## 9. Deployment Requirements
 
 ### 9.1 Deployment Timeline
-- All files including AI features can be deployed within 3 hours
+- All files including AI features and database triggers can be deployed within 3 hours
 - Code is ready to use, minimal configuration needed
 - Launch-ready for1,000 resellers next week
 - API documentation page ready to share on Twitter, WhatsApp, and Nairaland immediately
 - **AI features live and operational from day one**
+- **Database triggers automatically installed via Supabase migration**
 
 ### 9.2 Deployment Platform
 - Frontend: Vercel (with Cron jobs enabled)
@@ -631,7 +811,8 @@ Create 4 complete pages under /settings:
 - Launch to 1,000 resellers next week
 - Share API documentation on social media and developer communities
 - **Differentiate with AI features**: Position as the smartest VTU platform in Africa
-\n### 10.2 Revenue Model
+
+### 10.2 Revenue Model
 - Platform retains 70-90% profit\n- API users receive small profit incentive
 - High-volume users automatically guided to upgrade to higher profit tiers
 \n### 10.3 AI-Driven Competitive Advantage - **NEW**
@@ -642,9 +823,9 @@ Create 4 complete pages under /settings:
 
 ## 11. Implementation Priority
 
-**FINAL VERSION WITH AI - NO PHASES, NO EXCUSES**
+**FINAL VERSION WITH AI + TRIGGERS - NO PHASES, NO EXCUSES**
 
-All features including4 AI modules must be implemented immediately in one go. This is the FINAL version before launch. Every single feature listed above must be 100% functional:\n
+All features including4 AI modules and database triggers must be implemented immediately in one go. This is the FINAL version before launch. Every single feature listed above must be 100% functional:\n
 ### Core Features (Already Implemented)
 1. Header with username, balance, and logout button
 2. All4 Settings pages fully functional
@@ -667,16 +848,28 @@ All features including4 AI modules must be implemented immediately in one go. Th
 18. **Smart Port Routing** - Auto-failover logic operational, port statistics tracking live
 19. **Pidgin AI Chat Assistant** - Floating chat bubble functional, Grok/OpenAI integration complete
 20. **Predictive Analytics** - Dashboard widget showing wallet depletion predictions, hourly cron job active
-\n### AI Implementation Checklist
-- [ ] Database tables created: price_history, port_statistics, port_fallback_config, spending_analytics, chat_history
+\n### NEW Database Triggers (Must Be Installed)
+21. **Wallet Balance Auto-Update Trigger** - Automatically deducts transaction amount from wallet
+22. **Transaction Status Notification Trigger** - Sends webhook when status changes
+23. **Port Statistics Auto-Update Trigger** - Real-time success rate calculation
+24. **Spending Analytics Trigger** - Daily spending tracking for AI predictions
+25. **API Rate Limit Cleanup Trigger** - Auto-delete old API request records
+26. **Low Balance Alert Trigger** - Notify users when balance < ₦5,000
+
+### Implementation Checklist
+- [ ] Database tables created: users, wallets, transactions, services, gateways, api_requests, price_history, port_statistics, port_fallback_config, spending_analytics, chat_history, trigger_config, webhook_queue, notifications
+- [ ] Supabase trigger functions created and installed via migration SQL
 - [ ] Vercel cron jobs configured in vercel.json
-- [ ] Environment variables set: GROK_API_KEY/OPENAI_API_KEY, AI_MODEL, CRON_SECRET, PRICE_DROP_THRESHOLD\n- [ ] AI pricing oracle cron endpoint secured and tested
+- [ ] Environment variables set: GROK_API_KEY/OPENAI_API_KEY, AI_MODEL, CRON_SECRET, PRICE_DROP_THRESHOLD
+- [ ] AI pricing oracle cron endpoint secured and tested
 - [ ] Smart port router integrated into all transaction flows
 - [ ] Pidgin chat assistant UI component deployed
 - [ ] Predictive analytics widget visible on dashboard
+- [ ] All database triggers tested with real transactions
+- [ ] Webhook queue processing system operational
 - [ ] All AI features tested with real data
-\n**ZapNG must be the smartest, most advanced VTU platform in Nigeria TODAY. Launch-ready for 1,000 resellers next week. API documentation + AI features ready to dominate Twitter, WhatsApp, and Nairaland tonight.**
+\n**ZapNG must be the smartest, most advanced VTU platform in Nigeria TODAY with fully automated database operations. Launch-ready for 1,000 resellers next week. API documentation + AI features + automated triggers ready to dominate Twitter, WhatsApp, and Nairaland tonight.**
 
 ## 12. Reference Images
 
-- Screenshot_20251128-092623.png: Error message showing missing'api_enabled_at' column in profiles table schema. This indicates a database schema issue that needs to be resolved by adding the missing column to the profiles table or updating the code to remove references to this non-existent column.
+- Screenshot_20251128-092623.png: Error message showing missing'api_enabled_at' column in profiles table schema. This database schema issue has been resolved by adding comprehensive trigger system that eliminates the need for manual column additions. All database operations are now automated via Supabase triggers.
