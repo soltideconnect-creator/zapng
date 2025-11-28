@@ -9,6 +9,7 @@ import {
   ShoppingBag,
   History,
   Code,
+  BookOpen,
   Settings,
   ChevronDown,
   ChevronUp,
@@ -64,6 +65,7 @@ const Sidebar = () => {
     { path: '/wallet', icon: Wallet, label: 'Fund Wallet' },
     { path: '/transactions', icon: History, label: 'Transaction History' },
     { path: '/api-access', icon: Code, label: 'API Access' },
+    { path: '/api/docs', icon: BookOpen, label: 'API Documentation' },
   ];
 
   const settingsItems = [

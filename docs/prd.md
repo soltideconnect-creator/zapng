@@ -1,4 +1,4 @@
-# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION - UPDATED)
+# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION - UPDATED WITH PUBLIC API DOCS)
 
 ## 1. Application Overview
 
@@ -25,15 +25,16 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Glo full range bundles
 - 9mobile full range bundles
 
-### 2.3 Electricity Bill Payment - UPDATED
+### 2.3 Electricity Bill Payment
 - Supported Companies: IKEJA Electric,EEDC, PHCN, ABUJA, KADUNA, YOLA, etc.
-- Function: Meter number payment\n\n### 2.4 Cable TV Subscription\n- Supported Platforms: DSTV, GOTV, Startimes\n- Function: Subscription renewal
+- Function: Meter number payment\n\n### 2.4 Cable TV Subscription
+- Supported Platforms: DSTV, GOTV, Startimes\n- Function: Subscription renewal
 - Brand Display: Use official DSTV, GOtv, Startimes logos
 
 ### 2.5 Betting Wallet Top-up
 - Supported Platforms: Bet9ja, Sportybet, etc.
 - Function: Betting account balance recharge
-\n### 2.6 Examination PIN Purchase - NEW
+\n### 2.6 Examination PIN Purchase
 - Supported Examination Bodies: WAEC, NECO, NABTEB, and other major examination boards
 - Function: Purchase examination result checking PINs and registration PINs
 - Display: Use official examination body logos where available
@@ -43,9 +44,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 ### 3.1 User Authentication System
 - Reseller registration and login
 - Implement email/password authentication using NextAuth v5
-- Google OAuth is prohibited
-
-### 3.2 Header Section (Top-right) - UPDATED
+- Google OAuth is prohibited\n\n### 3.2 Header Section (Top-right)
 - Display:'Hello, [Username]' (e.g., 'Hello, Solomon') + current wallet balance in bold orange (₦)
 - Real-time balance display
 - Low balance warning: Red sticky banner when balance < ₦5,000
@@ -60,7 +59,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Supported Payment Gateways: Monnify, Paystack, Flutterwave, Squad
 - Complete webhook receiving and verification mechanism
 - Real-time recharge status updates
-\n### 3.5 Reseller Dashboard (OVERHAULED - FINAL VERSION)
+\n### 3.5 Reseller Dashboard
 - PiggyVest/Risevest color scheme (Deep blue #0F172A + Orange accent #FB923C)
 - Glowing card effects with subtle animations
 - 4 Glowing Statistic Cards:
@@ -76,7 +75,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Complete transaction history\n- CSV export function\n- Transaction status tracking
 - Network logo + color display on transaction history rows
 
-### 3.7 Transaction Success Page - UPDATED
+### 3.7 Transaction Success Page
 - Route: /success/[id]
 - Big green checkmark + 'Transaction Successful!' message
 - Display all transaction details
@@ -93,14 +92,14 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 -'My Pricing / Margins' page in Settings menu
 
 ### 3.10 PWA Features
-- Installable to device
-- Offline access to history
+- Installable to device\n- Offline access to history
 - Native app experience
-\n### 3.11 Mobile Bottom Navigation Bar - UPDATED
+\n### 3.11 Mobile Bottom Navigation Bar
 - Fixed at bottom on screens < 768px
 - 5 Icons (using Lucide React icons):
   - Home (Dashboard)
-  - Services\n  - History (Transaction History)
+  - Services
+  - History (Transaction History)
   - Wallet (Fund Wallet)
   - Settings\n- Must be fully visible and functional
 
@@ -111,92 +110,145 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 ### 3.13 API Access Feature
 - 'API Access' menu in dashboard (visible only after login)
 - One-click API Key generation (100% functional - MUST WORK)
-- Click 'Generate API Key' button to auto-generate
+- Click'Generate API Key' button to auto-generate
   - api_key: UUID format
   - api_secret: 64-character random string
-  - Auto-save to users table\n  - Display only once with copy button
--100% free Tier-3 pricing model\n
-### 3.14 API Pricing Strategy - UPDATED
-- Airtime: Cost +₦2-₦5 profit
-- Data bundles: Cost + ₦10-₦30 profit
+  - Auto-save to users table
+  - Display only once with copy button
+-100% free Tier-3 pricing model
+
+### 3.14 API Pricing Strategy
+- Airtime: Cost +₦2-₦5 profit\n- Data bundles: Cost + ₦10-₦30 profit
 - Electricity/Cable TV: Cost + ₦20-₦50 profit
 - Examination PINs: Cost + ₦10-₦30 profit
-- Platform retains 70-90% profit, API users get small profit
-\n### 3.15 API Documentation Page\n- Public access URL: zap.ng/api/docs or app.zap.ng/api/docs
-- Beautiful page design using Swagger UI or Paystack-style documentation
-- Complete API endpoint descriptions and code examples
+- Platform retains 70-90% profit, API users get small profit\n
+### 3.15 Public API Documentation Page - NEW & UPDATED
+- **Route**: /api/docs (public access, no login required)
+- **File**: app/api/docs/page.tsx
+- **Design Style**: Paystack-level professional documentation
+  - Deep blue (#0F172A) + orange accent (#FB923C) theme
+  - Left sidebar navigation with smooth scrolling
+  - Syntax-highlighted code blocks
+  - Responsive design for mobile and desktop
+  - PWA-ready\n\n#### 3.15.1 Documentation Sections (Left Sidebar)
+- Introduction
+- Authentication
+- Airtime
+- Data Bundles
+- Electricity Bills
+- Cable TV
+- Balance Check
+- Transaction History\n- Webhooks
+- Error Codes
+- Rate Limits
 
-### 3.16 API Endpoints - UPDATED
+#### 3.15.2 Hero Section at Top
+- Big headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever'
+- Subheadline explaining free tier benefits
+- Large orange CTA button: 'Get Your Free API Key →' (links to /login)
+- Visual elements showcasing API capabilities
+
+#### 3.15.3 Base URL & Authentication Section
+- Base URL: https://app.zap.ng/api/v1
+- Authentication method: Bearer Token\n- Header format: Authorization: Bearer sk_live_xxx
+- Clear explanation of API key generation process
+
+#### 3.15.4 Code Samples for Every Endpoint
+Each API endpoint must include working code examples in 4 languages:
+- **PHP (cURL)**: Complete cURL implementation
+- **Node.js (fetch/axios)**: Modern JavaScript examples
+- **Python (requests)**: Python requests library usage
+- **Laravel (Http facade)**: Laravel-specific implementation
+
+#### 3.15.5 Live 'Try It' Section
+- Interactive API testing interface (similar to Postman)
+- Developers can paste their API key\n- Test balance check endpoint live
+- Display real-time response
+- Copy response button\n
+#### 3.15.6 Webhook Documentation
+- Webhook signature verification code samples (PHP & Node.js)
+- Webhook payload structure
+- Security best practices
+- Example webhook handler implementations
+
+#### 3.15.7 Error Codes Table
+- Complete error code reference
+- HTTP status codes
+- Error messages and descriptions
+- Troubleshooting tips
+
+#### 3.15.8 Rate Limits Section
+- Free tier: 500 requests/hour
+- Rate limit headers explanation
+- Upgrade path for high-volume users
+
+### 3.16 API Endpoints
 - POST /api/v1/airtime - Airtime recharge
 - POST /api/v1/data - Data bundle purchase
 - POST /api/v1/electricity - Electricity payment
-- POST /api/v1/cable - Cable TV subscription\n- POST /api/v1/exam - Examination PIN purchase (NEW)
+- POST /api/v1/cable - Cable TV subscription\n- POST /api/v1/exam - Examination PIN purchase
 - GET /api/v1/balance - Check balance
 - GET /api/v1/transactions - Query transaction history
 \n### 3.17 Webhook Support
 - Support user-configured webhook URL
 - Real-time transaction status push
 - Secure webhook signature verification
-
-### 3.18 Rate Limiting
+\n### 3.18 Rate Limiting
 - Free tier: 500 requests/hour
 - Sufficient for small website operations
 \n### 3.19 Auto-upgrade Path
 - Monitor API user monthly transaction volume
 - Auto-send upgrade email when monthly volume exceeds ₦5,000,000
-- Guide upgrade to Tier-2 for2x profit
-
-### 3.20 Settings Section - COMPLETE (4 PAGES)
-Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (/settings/change-pin)
+- Guide upgrade to Tier-2 for 2x profit\n
+### 3.20 Settings Section - COMPLETE (4PAGES)
+Create4 complete pages under /settings:
+\n#### 3.20.1 Change Transaction PIN(/settings/change-pin)
 - Current PIN verification
 - 4-digit new PIN input
 - Confirm new PIN field
 - Validation and update functionality
 - Toast notification on success/error
-\n#### 3.20.2 Change Password (/settings/change-password)\n- Current password verification
+
+#### 3.20.2 Change Password (/settings/change-password)\n- Current password verification
 - New password input
-- Confirm new password
-- Password strength validation
+- Confirm new password\n- Password strength validation
 - Toast notification on success/error
 
 #### 3.20.3 Update Profile (/settings/update-profile)\n- Name field
 - Phone number field
 - Bank information for withdrawals:\n  - Bank name
-  - Account number
-  - Account name
+  - Account number\n  - Account name
 - Save button with loading state
 - Toast notification on success/error
 
-#### 3.20.4 My Pricing / Margins (/settings/pricing) - UPDATED
+#### 3.20.4 My Pricing / Margins (/settings/pricing)
 - Tier-3 resellers can add ₦2-₦20 extra markup per service
 - Service-wise markup configuration:\n  - Airtime markup\n  - Data bundle markup
   - Electricity markup
   - Cable TV markup
   - Betting wallet markup
-  - Examination PIN markup (NEW)
+  - Examination PIN markup
 - Save and apply changes
 - Toast notification on success/error
 
 ### 3.21 Sidebar Menu Structure - REORGANIZED (EXACT ORDER)
-- Dashboard
-- Services
+- Dashboard\n- Services
 - Fund Wallet
 - Transaction History
 - API Access
 - Settings (dropdown with 4 sub-pages):
-  - Change Transaction PIN\n  - Change Password
-  - Update Profile
+  - Change Transaction PIN
+  - Change Password\n  - Update Profile
   - My Pricing / Margins
 - Logout (bottom, red button)
 - All navigation buttons must be fully visible and functional
 
 ### 3.22 Telco Branding Implementation - APPLIED EVERYWHERE
-\n#### 3.22.1 Airtime Page
+\n#### 3.22.1Airtime Page
 - 4 big cards with network branding:\n  - MTN: Yellow background + MTN logo
   - Airtel: Red background + Airtel logo
   - Glo: Green background + Glo logo
-  - 9mobile: Green background + 9mobile logo
-\n#### 3.22.2 Data Page
+  - 9mobile: Green background + 9mobile logo\n\n#### 3.22.2 Data Page
 - Same 4 colored cards with network logo
 - Plan list displayed inside each card
 \n#### 3.22.3 Transaction History
@@ -225,6 +277,14 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 - Proper error handling
 - Success confirmation with toast
 
+### 3.24 Homepage Enhancement - NEW
+- **Route**: / (app/page.tsx)
+- **Hero Section**: \n  - Big headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever'
+  - Subheadline explaining platform benefits
+  - Large orange CTA button: 'Get Your Free API Key →' (links to /login)
+  - Secondary CTA: 'View API Documentation →' (links to /api/docs)\n- Visual showcase of platform features
+- Trust indicators (transaction volume, user count, etc.)
+
 ## 4. Technology Stack
 
 ### 4.1 Frontend Framework
@@ -233,7 +293,8 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 - Tailwind CSS
 - Shadcn/ui component library
 - Lucide React icons
-\n### 4.2 Backend & Database
+
+### 4.2 Backend & Database
 - Drizzle ORM
 - Supabase PostgreSQL
 \n### 4.3 Authentication System
@@ -244,8 +305,7 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 - api_key (unique) - API key (UUID format)
 - api_secret - API secret (64-character random string)
 - webhook_url - User-configured webhook URL
-- is_api_user - Identifies API users
-- transaction_pin - 4-digit transaction PIN (encrypted)
+- is_api_user - Identifies API users\n- transaction_pin - 4-digit transaction PIN (encrypted)
 - bank_name - Bank name
 - account_number - Bank account number
 - account_name - Account holder name
@@ -261,33 +321,41 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 - Drizzle migration files (including users table updates and api_requests table creation)
 \n### 6.2 Wallet Recharge Page
 - 4 payment gateway buttons (Monnify, Paystack, Flutterwave, Squad)
-\n### 6.3 Service Pages - UPDATED
+\n### 6.3 Service Pages
 - Airtime recharge page (with official network logos and colors -4 big cards)
 - Data bundle purchase page (with official network logos and colors - 4 big cards)
-- Electricity payment page (including YOLA disco)
-- Cable TV subscription page (with DSTV, GOtv, Startimes official logos)
-- Betting wallet top-up page\n- Examination PIN purchase page (NEW - with WAEC, NECO, NABTEB options)
+- Electricity payment page (including YOLA disco)\n- Cable TV subscription page (with DSTV, GOtv, Startimes official logos)
+- Betting wallet top-up page\n- Examination PIN purchase page (with WAEC, NECO, NABTEB options)
 - All pages require transaction PIN verification
 
 ### 6.4 API Access Page
 - API Access menu page\n- One-click API Key generation (100% functional - MUST WORK)
 - API key display and management interface (show once, provide copy button)
 - Webhook URL configuration interface
-\n### 6.5 API Documentation Page - UPDATED
-- Public API documentation page (zap.ng/api/docs)
-- Detailed descriptions of all API endpoints (including new /api/v1/exam endpoint)
-- Code examples in PHP, Node.js, Python, Laravel\n- Beautiful documentation design style
-
-### 6.6 API Route Files - UPDATED
+\n### 6.5 Public API Documentation Page - NEW & COMPLETE
+- **File**: app/api/docs/page.tsx
+- **Public Route**: /api/docs (no login required)
+- **Features**:
+  - Paystack-level professional design
+  - Left sidebar navigation with all sections
+  - Syntax-highlighted code blocks for4 languages (PHP, Node.js, Python, Laravel)
+  - Live 'Try It' interactive testing section
+  - Complete endpoint documentation with request/response examples
+  - Webhook signature verification code samples
+  - Full error codes table
+  - Rate limits explanation
+  - Mobile responsive and PWA-ready
+  - Big orange CTA button: 'Get Your Free API Key →'\n
+### 6.6 API Route Files
 - POST /api/v1/airtime route
 - POST /api/v1/data route
 - POST /api/v1/electricity route
 - POST /api/v1/cable route
-- POST /api/v1/exam route (NEW)
+- POST /api/v1/exam route
 - GET /api/v1/balance route
 - GET /api/v1/transactions route
-
-### 6.7 Webhook Routes\n- Monnify webhook handler route
+\n### 6.7 Webhook Routes
+- Monnify webhook handler route
 - Paystack webhook handler route
 - Flutterwave webhook handler route
 - Squad webhook handler route
@@ -298,52 +366,51 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 - Change Password page (/settings/change-password) - COMPLETE
 - Update Profile page (/settings/update-profile) - includes bank account form - COMPLETE
 - My Pricing / Margins page (/settings/pricing) - COMPLETE (includes exam PIN markup)
-\n### 6.9 Transaction Success Page - UPDATED
+\n### 6.9 Transaction Success Page
 - Route: /success/[id]
 - Big green checkmark + 'Transaction Successful!' message
 - Show all transaction details
 - 'Share on WhatsApp' button (pre-filled message)
 - 'Back to Dashboard' button
 
-### 6.10 Dashboard Page - OVERHAULED
+### 6.10 Dashboard Page
 - Real-time last 5 transactions feed (auto-refresh every 10s)
 - 4 glowing statistic cards with orange glow animations:\n  - Today's Sales
   - This Month
   - Total Users
   - Wallet Balance
 - Quick service access cards
-\n### 6.11 Header Component - UPDATED
+\n### 6.11 Header Component
 - Top-right section with username greeting ('Hello, Solomon')
 - Bold orange wallet balance display
 - Red logout button with icon
 - Low balance banner (sticky, red) when balance < ₦5,000
 
-### 6.12 Mobile Bottom Navigation Component - UPDATED
+### 6.12 Mobile Bottom Navigation Component
 - Fixed bottom navigation for screens < 768px
 - 5 navigation items with Lucide React icons\n- Must be fully visible and functional
-\n### 6.13 SIM Gateway Placeholder File - UPDATED
+\n### 6.13 SIM Gateway Placeholder File
 - File path: lib/gateway.ts
 - Functions:\n  - sendAirtime(network, phone, amount, port)\n  - sendData(network, phone, planCode, port)
   - payElectricity(meterNumber, amount, disco, port)
   - payCable(subscriptionId, amount, provider, port)
-  - buyExamPin(examBody, quantity, port) (NEW)
-
-### 6.14 API Rate Limiting Middleware\n- Rate limit checking logic
+  - buyExamPin(examBody, quantity, port)
+\n### 6.14 API Rate Limiting Middleware
+- Rate limit checking logic
 - Request tracking based on api_requests table
 \n### 6.15 Auto-upgrade Email Template
 - Upgrade reminder email for monthly volume > ₦5M
-- Guide users to upgrade to Tier-2
-\n### 6.16 Brand Asset Files - UPDATED
+- Guide users to upgrade to Tier-2\n\n### 6.16 Brand Asset Files
 - /public/logos folder\n- Official logo files:\n  - mtn-logo.png
   - airtel-logo.png
   - glo-logo.png\n  - 9mobile-logo.png
   - dstv-logo.png
   - gotv-logo.png
-  - startimes-logo.png\n  - waec-logo.png (NEW)
-  - neco-logo.png (NEW)
-  - nabteb-logo.png (NEW)
-
-### 6.17 Configuration Files
+  - startimes-logo.png
+  - waec-logo.png
+  - neco-logo.png
+  - nabteb-logo.png
+\n### 6.17 Configuration Files
 - .env.example file with all required environment variables
 - New environment variables:
   - API_RATE_LIMIT=500
@@ -366,12 +433,20 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 ### 6.21 Navigation Enhancement - COMPLETE
 - Auto scroll to top after every navigation
 - Smooth page transitions
-\n### 6.22 Sidebar Navigation - UPDATED
-- All navigation buttons must be fully visible
+\n### 6.22 Sidebar Navigation\n- All navigation buttons must be fully visible
 - Exact menu order as specified in3.21
 - Dropdown functionality for Settings menu
 
-### 6.23 Deployment Documentation\n- Vercel deployment instructions
+### 6.23 Homepage File - UPDATED
+- **File**: app/page.tsx
+- **Hero Section**:
+  - Headline: 'Power 10,000+ websites with ZapNG API — 100% Free Forever'
+  - Large orange CTA: 'Get Your Free API Key →' (links to /login)
+  - Secondary CTA: 'View API Documentation →' (links to /api/docs)
+- Feature showcase\n- Trust indicators
+
+### 6.24 Deployment Documentation
+- Vercel deployment instructions
 - Supabase configuration guide
 - API service deployment guide
 
@@ -384,11 +459,10 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 - Electricity Company Codes: Use real disco codes (including YOLA)
 - Examination Bodies: WAEC, NECO, NABTEB, and other major boards
 
-## 8. Design Style
-\n### 8.1 Color Scheme
+## 8. Design Style\n
+### 8.1 Color Scheme
 - Primary: Deep blue (#0F172A) with orange accent (#FB923C), inspired by PiggyVest/Risevest
-- Network Brand Colors:
-  - MTN: Yellow background\n  - Airtel: Red background
+- Network Brand Colors:\n  - MTN: Yellow background\n  - Airtel: Red background
   - Glo: Green background
   - 9mobile: Green background
 \n### 8.2 Visual Details
@@ -397,21 +471,22 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 - Icon Style: Linear icons, clean and clear (Lucide React)
 - Animation Effects: Subtle transition animations and loading spinners on all actions
 - Toast notifications for every action
+- Code Blocks: Syntax highlighting with dark theme for API documentation
 
 ### 8.3 Overall Layout
 - Card-based layout with clear service module separation
 - Dashboard inspired by PiggyVest and Risevest visual style, emphasizing data visualization and operational convenience
 - Top-right header persistently displays wallet balance and username
 - Mobile bottom navigation bar: Dashboard, Services, History, Wallet, Settings
-- API documentation page uses beautiful design similar to Paystack docs, with clear and readable code examples
+- API documentation page uses Paystack-level professional design with left sidebar navigation, syntax-highlighted code blocks, and interactive testing section
 - Auto scroll to top after every navigation
-- All sidebar navigation buttons must be fully visible
-
+- All sidebar navigation buttons must be fully visible\n
 ## 9. Deployment Requirements
 
 ### 9.1 Deployment Timeline
 - All files can be deployed within 2 hours\n- Code is ready to use, no additional configuration needed
-- Launch-ready for 1,000 resellers next week
+- Launch-ready for1,000 resellers next week
+- API documentation page ready to share on Twitter, WhatsApp, and Nairaland immediately
 
 ### 9.2 Deployment Platform
 - Frontend: Vercel\n- Database: Supabase
@@ -422,6 +497,7 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 - Grow from₦300M ARR to ₦3B+ ARR (2026target)
 - Rapidly capture Nigerian VTU market using'free' strategy
 - Launch to 1,000 resellers next week
+- Share API documentation on social media and developer communities
 
 ### 10.2 Revenue Model
 - Platform retains 70-90% profit\n- API users receive small profit incentive
@@ -432,7 +508,7 @@ Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (
 
 All features must be implemented immediately in one go. This is the FINAL version before launch. Every single feature listed above must be 100% functional:\n
 1. Header with username, balance, and logout button
-2. All 4 Settings pages fully functional
+2. All4 Settings pages fully functional
 3. Mobile bottom navigation bar
 4. Dashboard overhaul with real-time transactions
 5. Transaction success page with WhatsApp sharing
@@ -442,6 +518,7 @@ All features must be implemented immediately in one go. This is the FINAL versio
 10. Auto scroll to top on navigation
 11. API key generation working 100%
 12. All navigation buttons visible
-13. YOLA electricity disco added (UPDATED)
-14. Examination PIN service fully implemented (NEW)
-\nZapNG must look and feel like the biggest VTU platform in Nigeria TODAY. Launch-ready for 1,000 resellers next week.
+13. YOLA electricity disco added
+14. Examination PIN service fully implemented
+15. **Public API Documentation Page (/api/docs) - Paystack-level design with left sidebar,4-language code samples, live testing, and complete documentation** - NEW\n16. **Homepage hero section with API promotion and CTA buttons** - NEW
+\nZapNG must look and feel like the biggest VTU platform in Nigeria TODAY. Launch-ready for 1,000 resellers next week. API documentation ready to share on Twitter, WhatsApp, and Nairaland tonight.
