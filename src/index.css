@@ -9,42 +9,44 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --radius: 0.5rem;
+    --radius: 0.75rem;
     --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --foreground: 222 84% 5%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 222 84% 5%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 222 47% 32%;
+    --popover-foreground: 222 84% 5%;
+    --primary: 222 84% 10%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 222 60% 45%;
-    --secondary: 24 95% 53%;
+    --primary-glow: 222 70% 20%;
+    --secondary: 24 95% 61%;
     --secondary-foreground: 0 0% 100%;
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
-    --accent: 24 95% 53%;
+    --accent: 24 95% 61%;
     --accent-foreground: 0 0% 100%;
     --success: 142 76% 36%;
     --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 222 47% 32%;
-    --chart-1: 222 47% 32%;
-    --chart-2: 24 95% 53%;
+    --ring: 222 84% 10%;
+    --chart-1: 222 84% 10%;
+    --chart-2: 24 95% 61%;
     --chart-3: 142 76% 36%;
     --chart-4: 271 91% 65%;
     --chart-5: 339 90% 51%;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 222 47% 32%;
+    --sidebar-background: 222 84% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 24 95% 61%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 222 47% 32%;
+    --sidebar-accent: 222 70% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 70% 15%;
+    --sidebar-ring: 24 95% 61%;
   }
 
   .dark {
@@ -119,5 +121,63 @@ All colors MUST be HSL.
 
   .shadow-glow {
     box-shadow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+  }
+
+  .card-glow {
+    box-shadow: 0 4px 20px rgba(251, 146, 60, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 8px 30px rgba(251, 146, 60, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(251, 146, 60, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(251, 146, 60, 0.5);
+    }
+  }
+
+  .slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .telco-mtn {
+    background: linear-gradient(135deg, #FFCC00 0%, #FFD700 100%);
+    color: #000;
+  }
+
+  .telco-airtel {
+    background: linear-gradient(135deg, #ED1C24 0%, #FF3333 100%);
+    color: #fff;
+  }
+
+  .telco-glo {
+    background: linear-gradient(135deg, #00A859 0%, #00C46A 100%);
+    color: #fff;
+  }
+
+  .telco-9mobile {
+    background: linear-gradient(135deg, #00A651 0%, #00C35C 100%);
+    color: #fff;
   }
 }
