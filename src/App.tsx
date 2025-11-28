@@ -2,7 +2,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, RequireAuth } from 'miaoda-auth-react';
 import { supabase } from '@/db/supabase';
 import { Toaster } from '@/components/ui/toaster';
-import Header from '@/components/common/Header';
+import Sidebar from '@/components/common/Sidebar';
+import MobileNav from '@/components/common/MobileNav';
 import routes from './routes';
 
 const App = () => {
@@ -11,9 +12,9 @@ const App = () => {
       <AuthProvider client={supabase}>
         <Toaster />
         <RequireAuth whiteList={['/login']}>
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">
+          <div className="flex min-h-screen">
+            <Sidebar />
+            <main className="flex-grow overflow-auto pb-20 xl:pb-0">
               <Routes>
                 {routes.map((route, index) => (
                   <Route
@@ -25,6 +26,7 @@ const App = () => {
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>
+            <MobileNav />
           </div>
         </RequireAuth>
       </AuthProvider>
