@@ -62,7 +62,7 @@ const TopBar = () => {
     <>
       {/* Low Balance Banner */}
       {isLowBalance && (
-        <Alert className="sticky top-0 z-50 rounded-none border-0 border-b bg-destructive text-destructive-foreground">
+        <Alert className="rounded-none border-0 border-b bg-destructive text-destructive-foreground">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription className="flex items-center justify-between w-full">
             <span className="font-medium">
@@ -81,7 +81,7 @@ const TopBar = () => {
       )}
 
       {/* Top Bar */}
-      <div className="hidden xl:flex items-center justify-between px-6 py-4 bg-sidebar-background border-b border-sidebar-border">
+      <div className="hidden xl:flex items-center justify-between px-6 py-4 bg-card border-b border-border">
         <div className="flex-1" />
         
         <div className="flex items-center gap-6">
