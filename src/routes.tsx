@@ -1,5 +1,6 @@
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
+import Services from './pages/Services';
 import Wallet from './pages/Wallet';
 import Airtime from './pages/Airtime';
 import Data from './pages/Data';
@@ -30,6 +31,12 @@ const routes: RouteConfig[] = [
     name: 'Dashboard',
     path: '/',
     element: <Dashboard />,
+    visible: true
+  },
+  {
+    name: 'Services',
+    path: '/services',
+    element: <Services />,
     visible: true
   },
   {

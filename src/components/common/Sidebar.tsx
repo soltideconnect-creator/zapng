@@ -64,7 +64,7 @@ const Sidebar = () => {
 
   const menuItems = [
     { path: '/', icon: LayoutDashboard, label: 'Dashboard' },
-    { path: '/airtime', icon: ShoppingBag, label: 'Services' },
+    { path: '/services', icon: ShoppingBag, label: 'Services' },
     { path: '/wallet', icon: Wallet, label: 'Fund Wallet' },
     { path: '/transactions', icon: History, label: 'Transaction History' },
     { path: '/api-access', icon: Code, label: 'API Access' },
