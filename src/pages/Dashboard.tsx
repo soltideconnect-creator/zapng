@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { getCurrentUserWallet, getCurrentUserTransactions } from '@/db/api';
 import type { Wallet, Transaction } from '@/types/types';
 import { useToast } from '@/hooks/use-toast';
+import WhatsAppButton from '@/components/common/WhatsAppButton';
 import {
   Smartphone,
   Wifi,
@@ -16,7 +17,10 @@ import {
   TrendingUp,
   Activity,
   Wallet as WalletIcon,
-  RefreshCw
+  RefreshCw,
+  CheckCircle,
+  Users,
+  BarChart3
 } from 'lucide-react';
 
 export default function Dashboard() {
@@ -163,6 +167,71 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5">
+      {/* WhatsApp Floating Button */}
+      <WhatsAppButton />
+
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-primary to-secondary text-white">
+        <div className="container mx-auto px-4 xl:px-8 py-12 xl:py-16">
+          <div className="max-w-4xl mx-auto text-center space-y-6">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm">
+              <Zap className="h-4 w-4" />
+              <span>Nigeria's #1 VTU Platform</span>
+            </div>
+            
+            <h1 className="text-3xl xl:text-5xl font-bold leading-tight">
+              ZapNG — Nigeria's Fastest VTU & Bills API ⚡
+            </h1>
+            
+            <p className="text-lg xl:text-xl text-white/90 max-w-2xl mx-auto">
+              Power your website with FREE VTU API forever
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+              <Link to="/api/docs">
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto">
+                  <Zap className="mr-2 h-5 w-5" />
+                  Get Free API Access
+                </Button>
+              </Link>
+              <Link to="/services">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border-white/30">
+                  Browse Services
+                  <ArrowUpRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+            </div>
+
+            {/* Trust Badges */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-white/20 mt-8">
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-white" />
+                  <span className="text-2xl font-bold">10,000+</span>
+                </div>
+                <p className="text-sm text-white/80">Transactions Daily</p>
+              </div>
+              
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-white" />
+                  <span className="text-2xl font-bold">100%</span>
+                </div>
+                <p className="text-sm text-white/80">Uptime (SIM Gateway)</p>
+              </div>
+              
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <Users className="h-5 w-5 text-white" />
+                  <span className="text-2xl font-bold">500+</span>
+                </div>
+                <p className="text-sm text-white/80">Active Resellers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="container mx-auto p-4 xl:p-8 space-y-6 xl:space-y-8">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
           <div>
