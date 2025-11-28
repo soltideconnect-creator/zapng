@@ -1,30 +1,47 @@
 import { MessageCircle } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function WhatsAppButton() {
   const whatsappNumber = '2348056973906'; // ZapNG Support Number
   const message = 'Hello ZapNG! I need help with...';
+  const { toast } = useToast();
   
-  const handleWhatsAppClick = () => {
+  const handleWhatsAppClick = async () => {
     const text = encodeURIComponent(message);
     
-    // Try multiple methods to ensure it works
+    // Detect if mobile device
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     
     if (isMobile) {
-      // On mobile, use whatsapp:// protocol to open app directly
+      // Mobile: Open WhatsApp app directly (this works!)
       window.location.href = `whatsapp://send?phone=${whatsappNumber}&text=${text}`;
     } else {
-      // On desktop, use web.whatsapp.com directly
-      const url = `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${text}`;
-      
-      // Create a temporary anchor element and click it
-      const link = document.createElement('a');
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      // Desktop: Copy number to clipboard and show instructions
+      try {
+        await navigator.clipboard.writeText(`+${whatsappNumber}`);
+        toast({
+          title: '📱 WhatsApp Number Copied!',
+          description: (
+            <div className="space-y-2">
+              <p className="font-semibold">+234 805 697 3906</p>
+              <p className="text-sm">Open WhatsApp on your phone and paste this number to chat with us.</p>
+            </div>
+          ),
+          duration: 8000,
+        });
+      } catch (error) {
+        // Fallback if clipboard API fails
+        toast({
+          title: '📱 Contact Us on WhatsApp',
+          description: (
+            <div className="space-y-2">
+              <p className="font-semibold">+234 805 697 3906</p>
+              <p className="text-sm">Save this number and message us on WhatsApp from your phone.</p>
+            </div>
+          ),
+          duration: 10000,
+        });
+      }
     }
   };
 
