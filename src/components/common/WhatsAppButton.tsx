@@ -1,7 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 
 export default function WhatsAppButton() {
-  const whatsappNumber = '2348012345678'; // Replace with actual support number
+  const whatsappNumber = '2348056973906'; // ZapNG Support Number
   const message = 'Hello ZapNG! I need help with...';
   
   const handleWhatsAppClick = () => {
