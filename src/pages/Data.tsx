@@ -165,10 +165,30 @@ export default function DataPage() {
   };
 
   const networks = [
-    { value: 'mtn', label: 'MTN SME', color: 'bg-yellow-500' },
-    { value: 'airtel', label: 'Airtel CG', color: 'bg-red-600' },
-    { value: 'glo', label: 'Glo', color: 'bg-green-600' },
-    { value: '9mobile', label: '9mobile', color: 'bg-emerald-600' }
+    { 
+      value: 'mtn', 
+      label: 'MTN SME', 
+      color: 'bg-yellow-500',
+      logo: 'https://miaoda-site-img.s3cdn.medo.dev/images/1d60e1df-4eb4-4144-9550-60bd94d82559.jpg'
+    },
+    { 
+      value: 'airtel', 
+      label: 'Airtel CG', 
+      color: 'bg-red-600',
+      logo: 'https://miaoda-site-img.s3cdn.medo.dev/images/d18ac962-8885-434e-b581-2ab38ac3ffcb.jpg'
+    },
+    { 
+      value: 'glo', 
+      label: 'Glo', 
+      color: 'bg-green-600',
+      logo: 'https://miaoda-site-img.s3cdn.medo.dev/images/fd9d2d17-763a-408a-b210-8d16203f921d.jpg'
+    },
+    { 
+      value: '9mobile', 
+      label: '9mobile', 
+      color: 'bg-emerald-600',
+      logo: 'https://miaoda-site-img.s3cdn.medo.dev/images/6d31b462-812a-4856-8e72-3f0057a0886a.jpg'
+    }
   ];
 
   if (isLoading) {
@@ -219,7 +239,11 @@ export default function DataPage() {
                     {networks.map((net) => (
                       <SelectItem key={net.value} value={net.value}>
                         <div className="flex items-center gap-2">
-                          <div className={`w-3 h-3 rounded-full ${net.color}`}></div>
+                          <img 
+                            src={net.logo} 
+                            alt={net.label}
+                            className="w-6 h-6 object-contain rounded"
+                          />
                           {net.label}
                         </div>
                       </SelectItem>

@@ -11,10 +11,38 @@ import { useToast } from '@/hooks/use-toast';
 import { Smartphone, Loader2, AlertCircle } from 'lucide-react';
 
 const networks = [
-  { value: 'mtn', label: 'MTN', color: 'bg-yellow-500', textColor: 'text-yellow-600', borderColor: 'border-yellow-500', logo: '📱' },
-  { value: 'airtel', label: 'Airtel', color: 'bg-red-500', textColor: 'text-red-600', borderColor: 'border-red-500', logo: '📞' },
-  { value: 'glo', label: 'Glo', color: 'bg-green-500', textColor: 'text-green-600', borderColor: 'border-green-500', logo: '📲' },
-  { value: '9mobile', label: '9mobile', color: 'bg-green-600', textColor: 'text-green-700', borderColor: 'border-green-600', logo: '☎️' }
+  { 
+    value: 'mtn', 
+    label: 'MTN', 
+    color: 'bg-yellow-500', 
+    textColor: 'text-yellow-600', 
+    borderColor: 'border-yellow-500', 
+    logo: 'https://miaoda-site-img.s3cdn.medo.dev/images/1d60e1df-4eb4-4144-9550-60bd94d82559.jpg'
+  },
+  { 
+    value: 'airtel', 
+    label: 'Airtel', 
+    color: 'bg-red-500', 
+    textColor: 'text-red-600', 
+    borderColor: 'border-red-500', 
+    logo: 'https://miaoda-site-img.s3cdn.medo.dev/images/d18ac962-8885-434e-b581-2ab38ac3ffcb.jpg'
+  },
+  { 
+    value: 'glo', 
+    label: 'Glo', 
+    color: 'bg-green-500', 
+    textColor: 'text-green-600', 
+    borderColor: 'border-green-500', 
+    logo: 'https://miaoda-site-img.s3cdn.medo.dev/images/fd9d2d17-763a-408a-b210-8d16203f921d.jpg'
+  },
+  { 
+    value: '9mobile', 
+    label: '9mobile', 
+    color: 'bg-green-600', 
+    textColor: 'text-green-700', 
+    borderColor: 'border-green-600', 
+    logo: 'https://miaoda-site-img.s3cdn.medo.dev/images/6d31b462-812a-4856-8e72-3f0057a0886a.jpg'
+  }
 ];
 
 export default function Airtime() {
@@ -230,8 +258,12 @@ export default function Airtime() {
                     : 'border-border hover:border-primary/30'
                 }`}
               >
-                <div className={`w-20 h-20 rounded-full ${network.color} mx-auto mb-3 flex items-center justify-center text-4xl shadow-lg`}>
-                  {network.logo}
+                <div className="w-20 h-20 rounded-full bg-white mx-auto mb-3 flex items-center justify-center shadow-lg overflow-hidden p-2">
+                  <img 
+                    src={network.logo} 
+                    alt={`${network.label} logo`}
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <p className={`text-lg font-bold text-center ${formData.network === network.value ? network.textColor : ''}`}>
                   {network.label}
