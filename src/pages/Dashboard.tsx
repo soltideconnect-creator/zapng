@@ -123,21 +123,21 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5">
-      <div className="container mx-auto p-4 xl:p-8 space-y-8">
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <div className="container mx-auto p-4 xl:p-8 space-y-6 xl:space-y-8">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
           <div>
-            <h1 className="text-3xl xl:text-4xl font-bold gradient-text">Dashboard</h1>
-            <p className="text-muted-foreground mt-1">Manage your VTU services</p>
+            <h1 className="text-2xl xl:text-4xl font-bold gradient-text">Dashboard</h1>
+            <p className="text-sm xl:text-base text-muted-foreground mt-1">Manage your VTU services</p>
           </div>
-          <Link to="/wallet">
+          <Link to="/wallet" className="w-full xl:w-auto">
             <Button size="lg" className="w-full xl:w-auto">
-              <WalletIcon className="mr-2 h-5 w-5" />
+              <WalletIcon className="mr-2 h-4 w-4 xl:h-5 xl:w-5" />
               Top Up Wallet
             </Button>
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 xl:gap-6">
           <Card className="shadow-elegant">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Wallet Balance</CardTitle>

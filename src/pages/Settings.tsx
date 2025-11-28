@@ -218,31 +218,34 @@ export default function Settings() {
   }
 
   return (
-    <div className="container mx-auto p-6 max-w-4xl">
+    <div className="container mx-auto p-4 xl:p-6 max-w-4xl">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold gradient-text mb-2">Settings</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl xl:text-3xl font-bold gradient-text mb-2">Settings</h1>
+        <p className="text-sm xl:text-base text-muted-foreground">
           Manage your account settings and preferences
         </p>
       </div>
 
       <Tabs defaultValue="profile" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="profile">
-            <User className="h-4 w-4 mr-2" />
-            Profile
+        <TabsList className="grid w-full grid-cols-2 xl:grid-cols-4">
+          <TabsTrigger value="profile" className="text-xs xl:text-sm">
+            <User className="h-3 w-3 xl:h-4 xl:w-4 mr-1 xl:mr-2" />
+            <span className="hidden sm:inline">Profile</span>
+            <span className="sm:hidden">Profile</span>
           </TabsTrigger>
-          <TabsTrigger value="password">
-            <Lock className="h-4 w-4 mr-2" />
-            Password
+          <TabsTrigger value="password" className="text-xs xl:text-sm">
+            <Lock className="h-3 w-3 xl:h-4 xl:w-4 mr-1 xl:mr-2" />
+            <span className="hidden sm:inline">Password</span>
+            <span className="sm:hidden">Pass</span>
           </TabsTrigger>
-          <TabsTrigger value="pin">
-            <Key className="h-4 w-4 mr-2" />
+          <TabsTrigger value="pin" className="text-xs xl:text-sm">
+            <Key className="h-3 w-3 xl:h-4 xl:w-4 mr-1 xl:mr-2" />
             PIN
           </TabsTrigger>
-          <TabsTrigger value="pricing">
-            <DollarSign className="h-4 w-4 mr-2" />
-            Pricing
+          <TabsTrigger value="pricing" className="text-xs xl:text-sm">
+            <DollarSign className="h-3 w-3 xl:h-4 xl:w-4 mr-1 xl:mr-2" />
+            <span className="hidden sm:inline">Pricing</span>
+            <span className="sm:hidden">Price</span>
           </TabsTrigger>
         </TabsList>
 

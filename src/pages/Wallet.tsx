@@ -149,26 +149,26 @@ export default function WalletPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5">
-      <div className="container mx-auto p-4 xl:p-8 space-y-8">
+      <div className="container mx-auto p-4 xl:p-8 space-y-6 xl:space-y-8">
         <div>
-          <h1 className="text-3xl xl:text-4xl font-bold gradient-text">Wallet</h1>
-          <p className="text-muted-foreground mt-1">Manage your wallet balance</p>
+          <h1 className="text-2xl xl:text-4xl font-bold gradient-text">Wallet</h1>
+          <p className="text-sm xl:text-base text-muted-foreground mt-1">Manage your wallet balance</p>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 xl:gap-6">
           <Card className="shadow-elegant">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <WalletIcon className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 text-base xl:text-lg">
+                <WalletIcon className="h-4 w-4 xl:h-5 xl:w-5" />
                 Current Balance
               </CardTitle>
-              <CardDescription>Your available wallet balance</CardDescription>
+              <CardDescription className="text-sm">Your available wallet balance</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-4xl font-bold gradient-text">
+              <div className="text-2xl xl:text-4xl font-bold gradient-text">
                 {formatCurrency(wallet?.balance || 0)}
               </div>
-              <p className="text-sm text-muted-foreground mt-2">
+              <p className="text-xs xl:text-sm text-muted-foreground mt-2">
                 Last updated: {wallet ? new Date(wallet.updated_at).toLocaleString('en-NG') : 'N/A'}
               </p>
             </CardContent>
@@ -176,8 +176,8 @@ export default function WalletPage() {
 
           <Card className="shadow-elegant">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CreditCard className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 text-base xl:text-lg">
+                <CreditCard className="h-4 w-4 xl:h-5 xl:w-5" />
                 Top Up Wallet
               </CardTitle>
               <CardDescription>Add funds to your wallet</CardDescription>

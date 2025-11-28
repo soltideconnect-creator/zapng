@@ -95,13 +95,13 @@ export default function TransactionsPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5">
-      <div className="container mx-auto p-4 xl:p-8 space-y-8">
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <div className="container mx-auto p-4 xl:p-8 space-y-6 xl:space-y-8">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
           <div>
-            <h1 className="text-3xl xl:text-4xl font-bold gradient-text">Transactions</h1>
-            <p className="text-muted-foreground mt-1">View your transaction history</p>
+            <h1 className="text-2xl xl:text-4xl font-bold gradient-text">Transactions</h1>
+            <p className="text-sm xl:text-base text-muted-foreground mt-1">View your transaction history</p>
           </div>
-          <Button onClick={exportToCSV} disabled={transactions.length === 0}>
+          <Button onClick={exportToCSV} disabled={transactions.length === 0} className="w-full xl:w-auto">
             <Download className="mr-2 h-4 w-4" />
             Export CSV
           </Button>

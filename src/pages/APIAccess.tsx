@@ -232,10 +232,10 @@ export default function APIAccess() {
   }
 
   return (
-    <div className="container mx-auto p-6 max-w-6xl">
+    <div className="container mx-auto p-4 xl:p-6 max-w-6xl">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold gradient-text mb-2">API Access</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl xl:text-3xl font-bold gradient-text mb-2">API Access</h1>
+        <p className="text-sm xl:text-base text-muted-foreground">
           Integrate ZapNG services into your application - Free Forever! 🎉
         </p>
       </div>

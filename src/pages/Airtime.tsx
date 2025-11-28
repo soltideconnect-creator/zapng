@@ -190,13 +190,13 @@ export default function AirtimePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5">
-      <div className="container mx-auto p-4 xl:p-8 space-y-8">
+      <div className="container mx-auto p-4 xl:p-8 space-y-6 xl:space-y-8">
         <div>
-          <h1 className="text-3xl xl:text-4xl font-bold gradient-text">Airtime Recharge</h1>
-          <p className="text-muted-foreground mt-1">Buy airtime for all Nigerian networks</p>
+          <h1 className="text-2xl xl:text-4xl font-bold gradient-text">Airtime Recharge</h1>
+          <p className="text-sm xl:text-base text-muted-foreground mt-1">Buy airtime for all Nigerian networks</p>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 xl:gap-6">
           <Card className="shadow-elegant">
             <CardHeader>
               <CardTitle>Wallet Balance</CardTitle>

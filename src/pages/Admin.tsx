@@ -119,16 +119,16 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5">
-      <div className="container mx-auto p-4 xl:p-8 space-y-8">
+      <div className="container mx-auto p-4 xl:p-8 space-y-6 xl:space-y-8">
         <div className="flex items-center gap-3">
-          <Shield className="h-8 w-8 text-primary" />
+          <Shield className="h-6 w-6 xl:h-8 xl:w-8 text-primary" />
           <div>
-            <h1 className="text-3xl xl:text-4xl font-bold gradient-text">Admin Dashboard</h1>
-            <p className="text-muted-foreground mt-1">Manage platform settings and users</p>
+            <h1 className="text-2xl xl:text-4xl font-bold gradient-text">Admin Dashboard</h1>
+            <p className="text-sm xl:text-base text-muted-foreground mt-1">Manage platform settings and users</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 xl:gap-6">
           <Card className="shadow-elegant">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Users</CardTitle>
