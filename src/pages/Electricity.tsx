@@ -20,7 +20,8 @@ const electricityProviders = [
   { value: 'ibadan', label: 'IBEDC (Ibadan)', color: 'bg-teal-500' },
   { value: 'jos', label: 'JED (Jos)', color: 'bg-indigo-500' },
   { value: 'kano', label: 'KEDCO (Kano)', color: 'bg-pink-500' },
-  { value: 'portharcourt', label: 'PHED (Port Harcourt)', color: 'bg-cyan-500' }
+  { value: 'portharcourt', label: 'PHED (Port Harcourt)', color: 'bg-cyan-500' },
+  { value: 'yola', label: 'YEDC (Yola)', color: 'bg-lime-500' }
 ];
 
 export default function Electricity() {

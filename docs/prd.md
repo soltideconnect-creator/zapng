@@ -1,4 +1,4 @@
-# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION)
+# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION - UPDATED)
 
 ## 1. Application Overview
 
@@ -6,7 +6,7 @@
 Nigerian VTU & Bills Payment Platform (ZapNG)
 
 ### 1.2 Application Description
-A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting the Nigerian market, focused on reseller business model. Provides airtime recharge, data bundles, electricity bills, cable TV subscriptions, and betting wallet top-ups. Features a completely free public API service for Tier-3 resellers and developers.
+A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting the Nigerian market, focused on reseller business model. Provides airtime recharge, data bundles, electricity bills, cable TV subscriptions, betting wallet top-ups, and examination PIN purchases. Features a completely free public API service for Tier-3 resellers and developers.
 
 ### 1.3 Target Users
 - Service resellers in Nigeria
@@ -25,17 +25,20 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Glo full range bundles
 - 9mobile full range bundles
 
-### 2.3 Electricity Bill Payment
-- Supported Companies: IKEJA Electric,EEDC, PHCN, ABUJA, KADUNA, etc.
-- Function: Meter number payment\n\n### 2.4 Cable TV Subscription
-- Supported Platforms: DSTV, GOTV, Startimes
-- Function: Subscription renewal
+### 2.3 Electricity Bill Payment - UPDATED
+- Supported Companies: IKEJA Electric,EEDC, PHCN, ABUJA, KADUNA, YOLA, etc.
+- Function: Meter number payment\n\n### 2.4 Cable TV Subscription\n- Supported Platforms: DSTV, GOTV, Startimes\n- Function: Subscription renewal
 - Brand Display: Use official DSTV, GOtv, Startimes logos
 
 ### 2.5 Betting Wallet Top-up
 - Supported Platforms: Bet9ja, Sportybet, etc.
 - Function: Betting account balance recharge
-\n## 3. Core Features
+\n### 2.6 Examination PIN Purchase - NEW
+- Supported Examination Bodies: WAEC, NECO, NABTEB, and other major examination boards
+- Function: Purchase examination result checking PINs and registration PINs
+- Display: Use official examination body logos where available
+
+## 3. Core Features
 
 ### 3.1 User Authentication System
 - Reseller registration and login
@@ -43,7 +46,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Google OAuth is prohibited
 
 ### 3.2 Header Section (Top-right) - UPDATED
-- Display: 'Hello, [Username]' (e.g., 'Hello, Solomon') + current wallet balance in bold orange (₦)
+- Display:'Hello, [Username]' (e.g., 'Hello, Solomon') + current wallet balance in bold orange (₦)
 - Real-time balance display
 - Low balance warning: Red sticky banner when balance < ₦5,000
 - Red 'Logout' button with icon\n- Header must be visible and persistent across all pages
@@ -60,7 +63,8 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 \n### 3.5 Reseller Dashboard (OVERHAULED - FINAL VERSION)
 - PiggyVest/Risevest color scheme (Deep blue #0F172A + Orange accent #FB923C)
 - Glowing card effects with subtle animations
-- 4 Glowing Statistic Cards:\n  - Today's Sales
+- 4 Glowing Statistic Cards:
+  - Today's Sales
   - This Month
   - Total Users
   - Wallet Balance
@@ -75,7 +79,8 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 ### 3.7 Transaction Success Page - UPDATED
 - Route: /success/[id]
 - Big green checkmark + 'Transaction Successful!' message
-- Display all transaction details\n- 'Share on WhatsApp' button with pre-filled message
+- Display all transaction details
+- 'Share on WhatsApp' button with pre-filled message
 - 'Back to Dashboard' button
 
 ### 3.8 Transaction PIN System
@@ -95,8 +100,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Fixed at bottom on screens < 768px
 - 5 Icons (using Lucide React icons):
   - Home (Dashboard)
-  - Services
-  - History (Transaction History)
+  - Services\n  - History (Transaction History)
   - Wallet (Fund Wallet)
   - Settings\n- Must be fully visible and functional
 
@@ -107,27 +111,27 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 ### 3.13 API Access Feature
 - 'API Access' menu in dashboard (visible only after login)
 - One-click API Key generation (100% functional - MUST WORK)
-  - Click 'Generate API Key' button to auto-generate
+- Click 'Generate API Key' button to auto-generate
   - api_key: UUID format
   - api_secret: 64-character random string
-  - Auto-save to users table
-  - Display only once with copy button
--100% free Tier-3 pricing model
-
-### 3.14 API Pricing Strategy
-- Airtime: Cost +₦2-₦5 profit\n- Data bundles: Cost + ₦10-₦30 profit
+  - Auto-save to users table\n  - Display only once with copy button
+-100% free Tier-3 pricing model\n
+### 3.14 API Pricing Strategy - UPDATED
+- Airtime: Cost +₦2-₦5 profit
+- Data bundles: Cost + ₦10-₦30 profit
 - Electricity/Cable TV: Cost + ₦20-₦50 profit
+- Examination PINs: Cost + ₦10-₦30 profit
 - Platform retains 70-90% profit, API users get small profit
-\n### 3.15 API Documentation Page
-- Public access URL: zap.ng/api/docs or app.zap.ng/api/docs
+\n### 3.15 API Documentation Page\n- Public access URL: zap.ng/api/docs or app.zap.ng/api/docs
 - Beautiful page design using Swagger UI or Paystack-style documentation
 - Complete API endpoint descriptions and code examples
 
-### 3.16 API Endpoints
+### 3.16 API Endpoints - UPDATED
 - POST /api/v1/airtime - Airtime recharge
 - POST /api/v1/data - Data bundle purchase
 - POST /api/v1/electricity - Electricity payment
-- POST /api/v1/cable - Cable TV subscription\n- GET /api/v1/balance - Check balance
+- POST /api/v1/cable - Cable TV subscription\n- POST /api/v1/exam - Examination PIN purchase (NEW)
+- GET /api/v1/balance - Check balance
 - GET /api/v1/transactions - Query transaction history
 \n### 3.17 Webhook Support
 - Support user-configured webhook URL
@@ -140,24 +144,22 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 \n### 3.19 Auto-upgrade Path
 - Monitor API user monthly transaction volume
 - Auto-send upgrade email when monthly volume exceeds ₦5,000,000
-- Guide upgrade to Tier-2 for 2x profit\n
+- Guide upgrade to Tier-2 for2x profit
+
 ### 3.20 Settings Section - COMPLETE (4 PAGES)
-Create 4 complete pages under /settings:
-\n#### 3.20.1 Change Transaction PIN (/settings/change-pin)
+Create 4 complete pages under /settings:\n\n#### 3.20.1 Change Transaction PIN (/settings/change-pin)
 - Current PIN verification
 - 4-digit new PIN input
 - Confirm new PIN field
 - Validation and update functionality
 - Toast notification on success/error
-
-#### 3.20.2 Change Password (/settings/change-password)
-- Current password verification
+\n#### 3.20.2 Change Password (/settings/change-password)\n- Current password verification
 - New password input
-- Confirm new password\n- Password strength validation
+- Confirm new password
+- Password strength validation
 - Toast notification on success/error
 
-#### 3.20.3 Update Profile (/settings/update-profile)
-- Name field
+#### 3.20.3 Update Profile (/settings/update-profile)\n- Name field
 - Phone number field
 - Bank information for withdrawals:\n  - Bank name
   - Account number
@@ -165,21 +167,24 @@ Create 4 complete pages under /settings:
 - Save button with loading state
 - Toast notification on success/error
 
-#### 3.20.4 My Pricing / Margins (/settings/pricing)
+#### 3.20.4 My Pricing / Margins (/settings/pricing) - UPDATED
 - Tier-3 resellers can add ₦2-₦20 extra markup per service
 - Service-wise markup configuration:\n  - Airtime markup\n  - Data bundle markup
   - Electricity markup
   - Cable TV markup
   - Betting wallet markup
-- Save and apply changes\n- Toast notification on success/error
+  - Examination PIN markup (NEW)
+- Save and apply changes
+- Toast notification on success/error
 
 ### 3.21 Sidebar Menu Structure - REORGANIZED (EXACT ORDER)
 - Dashboard
 - Services
-- Fund Wallet\n- Transaction History
+- Fund Wallet
+- Transaction History
 - API Access
-- Settings (dropdown with 4 sub-pages):\n  - Change Transaction PIN
-  - Change Password
+- Settings (dropdown with 4 sub-pages):
+  - Change Transaction PIN\n  - Change Password
   - Update Profile
   - My Pricing / Margins
 - Logout (bottom, red button)
@@ -187,19 +192,19 @@ Create 4 complete pages under /settings:
 
 ### 3.22 Telco Branding Implementation - APPLIED EVERYWHERE
 \n#### 3.22.1 Airtime Page
-- 4 big cards with network branding:
-  - MTN: Yellow background + MTN logo
+- 4 big cards with network branding:\n  - MTN: Yellow background + MTN logo
   - Airtel: Red background + Airtel logo
   - Glo: Green background + Glo logo
   - 9mobile: Green background + 9mobile logo
 \n#### 3.22.2 Data Page
-- Same 4 colored cards with network logo\n- Plan list displayed inside each card
+- Same 4 colored cards with network logo
+- Plan list displayed inside each card
 \n#### 3.22.3 Transaction History
 - Show network logo + brand color on each transaction row
+\n### 3.23 Professional Polish Features - FINAL IMPLEMENTATION
 
-### 3.23 Professional Polish Features - FINAL IMPLEMENTATION
-
-#### 3.23.1 Toast Notifications\n- Display for EVERY action (success, error, loading)
+#### 3.23.1 Toast Notifications
+- Display for EVERY action (success, error, loading)
 - Consistent styling across platform
 - Must appear on all operations:\n  - Login/Logout
   - Wallet recharge
@@ -221,7 +226,8 @@ Create 4 complete pages under /settings:
 - Success confirmation with toast
 
 ## 4. Technology Stack
-\n### 4.1 Frontend Framework
+
+### 4.1 Frontend Framework
 - Next.js 15 App Router
 - TypeScript
 - Tailwind CSS
@@ -232,8 +238,7 @@ Create 4 complete pages under /settings:
 - Supabase PostgreSQL
 \n### 4.3 Authentication System
 - NextAuth v5\n\n### 4.4 Prohibited Technologies
-- Do NOT use: Stripe, Clerk, Prisma, Firebase
-\n## 5. Database Schema Updates
+- Do NOT use: Stripe, Clerk, Prisma, Firebase\n\n## 5. Database Schema Updates
 
 ### 5.1 users Table - New Fields
 - api_key (unique) - API key (UUID format)
@@ -241,7 +246,8 @@ Create 4 complete pages under /settings:
 - webhook_url - User-configured webhook URL
 - is_api_user - Identifies API users
 - transaction_pin - 4-digit transaction PIN (encrypted)
-- bank_name - Bank name\n- account_number - Bank account number
+- bank_name - Bank name
+- account_number - Bank account number
 - account_name - Account holder name
 \n### 5.2 New api_requests Table
 - For API rate limiting tracking
@@ -253,45 +259,45 @@ Create 4 complete pages under /settings:
 - Drizzle schema definitions
 - Tables: users, wallets, transactions, services, gateways, api_requests
 - Drizzle migration files (including users table updates and api_requests table creation)
-
-### 6.2 Wallet Recharge Page
+\n### 6.2 Wallet Recharge Page
 - 4 payment gateway buttons (Monnify, Paystack, Flutterwave, Squad)
-\n### 6.3 Service Pages
+\n### 6.3 Service Pages - UPDATED
 - Airtime recharge page (with official network logos and colors -4 big cards)
 - Data bundle purchase page (with official network logos and colors - 4 big cards)
-- Electricity payment page\n- Cable TV subscription page (with DSTV, GOtv, Startimes official logos)
-- Betting wallet top-up page
+- Electricity payment page (including YOLA disco)
+- Cable TV subscription page (with DSTV, GOtv, Startimes official logos)
+- Betting wallet top-up page\n- Examination PIN purchase page (NEW - with WAEC, NECO, NABTEB options)
 - All pages require transaction PIN verification
 
 ### 6.4 API Access Page
 - API Access menu page\n- One-click API Key generation (100% functional - MUST WORK)
 - API key display and management interface (show once, provide copy button)
 - Webhook URL configuration interface
-
-### 6.5 API Documentation Page
+\n### 6.5 API Documentation Page - UPDATED
 - Public API documentation page (zap.ng/api/docs)
-- Detailed descriptions of all API endpoints
+- Detailed descriptions of all API endpoints (including new /api/v1/exam endpoint)
 - Code examples in PHP, Node.js, Python, Laravel\n- Beautiful documentation design style
 
-### 6.6 API Route Files
+### 6.6 API Route Files - UPDATED
 - POST /api/v1/airtime route
 - POST /api/v1/data route
 - POST /api/v1/electricity route
 - POST /api/v1/cable route
+- POST /api/v1/exam route (NEW)
 - GET /api/v1/balance route
 - GET /api/v1/transactions route
-\n### 6.7 Webhook Routes
-- Monnify webhook handler route
+
+### 6.7 Webhook Routes\n- Monnify webhook handler route
 - Paystack webhook handler route
 - Flutterwave webhook handler route
 - Squad webhook handler route
 - API user webhook push route
 
 ### 6.8 Settings Pages - ALL4 COMPLETE PAGES
-- Change Transaction PIN page(/settings/change-pin) - COMPLETE
+- Change Transaction PIN page (/settings/change-pin) - COMPLETE
 - Change Password page (/settings/change-password) - COMPLETE
 - Update Profile page (/settings/update-profile) - includes bank account form - COMPLETE
-- My Pricing / Margins page (/settings/pricing) - COMPLETE
+- My Pricing / Margins page (/settings/pricing) - COMPLETE (includes exam PIN markup)
 \n### 6.9 Transaction Success Page - UPDATED
 - Route: /success/[id]
 - Big green checkmark + 'Transaction Successful!' message
@@ -315,24 +321,27 @@ Create 4 complete pages under /settings:
 ### 6.12 Mobile Bottom Navigation Component - UPDATED
 - Fixed bottom navigation for screens < 768px
 - 5 navigation items with Lucide React icons\n- Must be fully visible and functional
-\n### 6.13 SIM Gateway Placeholder File
+\n### 6.13 SIM Gateway Placeholder File - UPDATED
 - File path: lib/gateway.ts
 - Functions:\n  - sendAirtime(network, phone, amount, port)\n  - sendData(network, phone, planCode, port)
   - payElectricity(meterNumber, amount, disco, port)
   - payCable(subscriptionId, amount, provider, port)
-\n### 6.14 API Rate Limiting Middleware
-- Rate limit checking logic
+  - buyExamPin(examBody, quantity, port) (NEW)
+
+### 6.14 API Rate Limiting Middleware\n- Rate limit checking logic
 - Request tracking based on api_requests table
 \n### 6.15 Auto-upgrade Email Template
 - Upgrade reminder email for monthly volume > ₦5M
-- Guide users to upgrade to Tier-2\n
-### 6.16 Brand Asset Files
+- Guide users to upgrade to Tier-2
+\n### 6.16 Brand Asset Files - UPDATED
 - /public/logos folder\n- Official logo files:\n  - mtn-logo.png
   - airtel-logo.png
   - glo-logo.png\n  - 9mobile-logo.png
   - dstv-logo.png
   - gotv-logo.png
-  - startimes-logo.png
+  - startimes-logo.png\n  - waec-logo.png (NEW)
+  - neco-logo.png (NEW)
+  - nabteb-logo.png (NEW)
 
 ### 6.17 Configuration Files
 - .env.example file with all required environment variables
@@ -357,13 +366,12 @@ Create 4 complete pages under /settings:
 ### 6.21 Navigation Enhancement - COMPLETE
 - Auto scroll to top after every navigation
 - Smooth page transitions
-
-### 6.22 Sidebar Navigation - UPDATED
+\n### 6.22 Sidebar Navigation - UPDATED
 - All navigation buttons must be fully visible
-- Exact menu order as specified in3.21\n- Dropdown functionality for Settings menu
+- Exact menu order as specified in3.21
+- Dropdown functionality for Settings menu
 
-### 6.23 Deployment Documentation
-- Vercel deployment instructions
+### 6.23 Deployment Documentation\n- Vercel deployment instructions
 - Supabase configuration guide
 - API service deployment guide
 
@@ -371,11 +379,13 @@ Create 4 complete pages under /settings:
 
 ### 7.1 Regional Settings
 - Target Market: Nigeria only
-- Currency: Naira (₦)\n- Phone Number Format: Nigerian standard format
-- Electricity Company Codes: Use real disco codes
+- Currency: Naira (₦)
+- Phone Number Format: Nigerian standard format
+- Electricity Company Codes: Use real disco codes (including YOLA)
+- Examination Bodies: WAEC, NECO, NABTEB, and other major boards
 
-## 8. Design Style\n
-### 8.1 Color Scheme
+## 8. Design Style
+\n### 8.1 Color Scheme
 - Primary: Deep blue (#0F172A) with orange accent (#FB923C), inspired by PiggyVest/Risevest
 - Network Brand Colors:
   - MTN: Yellow background\n  - Airtel: Red background
@@ -401,7 +411,7 @@ Create 4 complete pages under /settings:
 
 ### 9.1 Deployment Timeline
 - All files can be deployed within 2 hours\n- Code is ready to use, no additional configuration needed
-- Launch-ready for1,000 resellers next week
+- Launch-ready for 1,000 resellers next week
 
 ### 9.2 Deployment Platform
 - Frontend: Vercel\n- Database: Supabase
@@ -422,7 +432,7 @@ Create 4 complete pages under /settings:
 
 All features must be implemented immediately in one go. This is the FINAL version before launch. Every single feature listed above must be 100% functional:\n
 1. Header with username, balance, and logout button
-2. All4 Settings pages fully functional
+2. All 4 Settings pages fully functional
 3. Mobile bottom navigation bar
 4. Dashboard overhaul with real-time transactions
 5. Transaction success page with WhatsApp sharing
@@ -432,4 +442,6 @@ All features must be implemented immediately in one go. This is the FINAL versio
 10. Auto scroll to top on navigation
 11. API key generation working 100%
 12. All navigation buttons visible
+13. YOLA electricity disco added (UPDATED)
+14. Examination PIN service fully implemented (NEW)
 \nZapNG must look and feel like the biggest VTU platform in Nigeria TODAY. Launch-ready for 1,000 resellers next week.

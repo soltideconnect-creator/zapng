@@ -11,6 +11,7 @@ import {
   Zap,
   Tv,
   DollarSign,
+  GraduationCap,
   ArrowUpRight,
   TrendingUp,
   Activity,
@@ -100,6 +101,13 @@ export default function Dashboard() {
       icon: DollarSign,
       path: '/betting',
       gradient: 'from-red-500 to-red-600'
+    },
+    {
+      title: 'Exam Pins',
+      description: 'WAEC, NECO, NABTEB, JAMB',
+      icon: GraduationCap,
+      path: '/exam-pins',
+      gradient: 'from-indigo-500 to-indigo-600'
     }
   ];
 

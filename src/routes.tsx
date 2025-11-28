@@ -7,6 +7,7 @@ import Data from './pages/Data';
 import Electricity from './pages/Electricity';
 import CableTV from './pages/CableTV';
 import Betting from './pages/Betting';
+import ExamPins from './pages/ExamPins';
 import Transactions from './pages/Transactions';
 import TransactionSuccess from './pages/TransactionSuccess';
 import Admin from './pages/Admin';
@@ -73,6 +74,12 @@ const routes: RouteConfig[] = [
     name: 'Betting',
     path: '/betting',
     element: <Betting />,
+    visible: true
+  },
+  {
+    name: 'Exam Pins',
+    path: '/exam-pins',
+    element: <ExamPins />,
     visible: true
   },
   {

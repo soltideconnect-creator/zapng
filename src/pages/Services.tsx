@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Smartphone, Wifi, Zap, Tv, DollarSign } from 'lucide-react';
+import { Smartphone, Wifi, Zap, Tv, DollarSign, GraduationCap } from 'lucide-react';
 
 const services = [
   {
@@ -23,7 +23,7 @@ const services = [
   },
   {
     title: 'Electricity Bills',
-    description: 'Pay for IKEJA, EEDC, PHCN, and more',
+    description: 'Pay for IKEJA, EEDC, YEDC, and more',
     icon: Zap,
     path: '/electricity',
     color: 'from-yellow-500 to-yellow-600',
@@ -47,6 +47,15 @@ const services = [
     color: 'from-green-500 to-green-600',
     iconBg: 'bg-green-100',
     iconColor: 'text-green-600'
+  },
+  {
+    title: 'Examination Pins',
+    description: 'WAEC, NECO, NABTEB, JAMB pins',
+    icon: GraduationCap,
+    path: '/exam-pins',
+    color: 'from-indigo-500 to-indigo-600',
+    iconBg: 'bg-indigo-100',
+    iconColor: 'text-indigo-600'
   }
 ];
 
