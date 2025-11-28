@@ -1,22 +1,72 @@
 {
-  "name": "ZapNG - Fast Recharge & Bills",
+  "name": "ZapNG",
   "short_name": "ZapNG",
-  "description": "Fast airtime recharge, data bundles, electricity bills, cable TV and betting wallet top-up",
+  "description": "Nigeria's Fastest VTU & Bills API - Airtime, Data, Electricity, Cable TV & More",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#1E3A8A",
-  "theme_color": "#1E3A8A",
+  "background_color": "#0F172A",
+  "theme_color": "#FB923C",
   "orientation": "portrait-primary",
+  "categories": ["finance", "utilities", "business"],
   "icons": [
     {
-      "src": "/favicon.png",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/favicon.png",
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your dashboard",
+      "url": "/dashboard",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "API Docs",
+      "short_name": "API",
+      "description": "View API documentation",
+      "url": "/api-docs",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

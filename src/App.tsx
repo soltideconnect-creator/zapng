@@ -5,6 +5,8 @@ import { supabase } from '@/db/supabase';
 import { Toaster } from '@/components/ui/toaster';
 import Sidebar from '@/components/common/Sidebar';
 import TopBar from '@/components/common/TopBar';
+import PWAInstallPrompt from '@/components/common/PWAInstallPrompt';
+import OfflineIndicator from '@/components/common/OfflineIndicator';
 import APIDocs from '@/pages/APIDocs';
 import Login from '@/pages/Login';
 import routes from './routes';
@@ -41,6 +43,8 @@ const App = () => {
       <AuthProvider client={supabase}>
         <Toaster />
         <ScrollToTop />
+        <OfflineIndicator />
+        <PWAInstallPrompt />
         <Routes>
           {/* Public Routes - No Auth Required */}
           <Route path="/api/docs" element={<APIDocs />} />
