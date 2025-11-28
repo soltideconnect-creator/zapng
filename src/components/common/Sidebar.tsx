@@ -10,8 +10,6 @@ import {
   History,
   Code,
   Settings,
-  ChevronLeft,
-  ChevronRight,
   ChevronDown,
   ChevronUp,
   AlertCircle
@@ -21,7 +19,6 @@ import { cn } from '@/lib/utils';
 const Sidebar = () => {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [balance, setBalance] = useState<number>(0);
-  const [collapsed, setCollapsed] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const location = useLocation();
 
@@ -29,7 +26,6 @@ const Sidebar = () => {
     loadProfile();
     loadBalance();
     
-    // Refresh balance every 30 seconds
     const interval = setInterval(loadBalance, 30000);
     return () => clearInterval(interval);
   }, []);
@@ -78,71 +74,45 @@ const Sidebar = () => {
   ];
 
   return (
-    <div
-      className={cn(
-        'hidden xl:flex bg-sidebar-background border-r border-sidebar-border h-screen sticky top-0 flex-col transition-all duration-300',
-        collapsed ? 'w-16' : 'w-64'
-      )}
-    >
+    <div className="hidden xl:flex bg-card border-r border-border h-screen sticky top-0 flex-col transition-all duration-300 shadow-lg w-64">
       {/* Header */}
-      <div className="p-4 border-b border-sidebar-border flex items-center justify-between">
-        {!collapsed && (
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
-              <Zap className="w-6 h-6 text-secondary-foreground" />
-            </div>
-            <span className="text-xl font-bold text-sidebar-foreground">
-              ZapNG
-            </span>
-          </Link>
-        )}
-        {collapsed && (
-          <Link to="/" className="flex items-center justify-center w-full">
-            <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
-              <Zap className="w-6 h-6 text-secondary-foreground" />
-            </div>
-          </Link>
-        )}
+      <div className="p-4 border-b border-border flex items-center justify-between bg-gradient-to-r from-primary to-primary-glow">
+        <Link to="/" className="flex items-center gap-2">
+          <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center shadow-lg">
+            <Zap className="w-6 h-6 text-white" />
+          </div>
+          <span className="text-xl font-bold text-white">
+            ZapNG
+          </span>
+        </Link>
       </div>
 
       {/* User Info & Balance */}
       {profile && (
-        <div className="p-4 border-b border-sidebar-border">
-          {!collapsed ? (
-            <>
-              <div className="mb-2">
-                <p className="text-sm font-medium text-sidebar-foreground truncate">
-                  {profile.full_name || 'User'}
-                </p>
-                <p className="text-xs text-muted-foreground truncate">
-                  {profile.email || profile.phone}
-                </p>
+        <div className="p-4 border-b border-border bg-muted/30">
+          <div className="mb-2">
+            <p className="text-sm font-medium text-foreground truncate">
+              {profile.full_name || 'User'}
+            </p>
+            <p className="text-xs text-muted-foreground truncate">
+              {profile.email || profile.phone}
+            </p>
+          </div>
+          <div className="bg-gradient-to-br from-green-500/10 to-green-500/5 border border-green-200 rounded-lg p-3">
+            <p className="text-xs text-muted-foreground mb-1">Wallet Balance</p>
+            <p className={cn(
+              'text-lg font-bold',
+              isLowBalance ? 'text-warning' : 'text-green-600'
+            )}>
+              {formatCurrency(balance)}
+            </p>
+            {isLowBalance && (
+              <div className="flex items-center gap-1 mt-2 text-xs text-warning">
+                <AlertCircle className="h-3 w-3" />
+                <span>Low balance</span>
               </div>
-              <div className="bg-sidebar-accent rounded-lg p-3">
-                <p className="text-xs text-muted-foreground mb-1">Wallet Balance</p>
-                <p className={cn(
-                  'text-lg font-bold',
-                  isLowBalance ? 'text-warning' : 'text-sidebar-foreground'
-                )}>
-                  {formatCurrency(balance)}
-                </p>
-                {isLowBalance && (
-                  <div className="flex items-center gap-1 mt-2 text-xs text-warning">
-                    <AlertCircle className="h-3 w-3" />
-                    <span>Low balance</span>
-                  </div>
-                )}
-              </div>
-            </>
-          ) : (
-            <div className="flex flex-col items-center">
-              <div className="w-10 h-10 rounded-full bg-sidebar-accent flex items-center justify-center">
-                <span className="text-sm font-bold text-sidebar-foreground">
-                  {profile.full_name?.charAt(0) || 'U'}
-                </span>
-              </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       )}
 
@@ -158,102 +128,66 @@ const Sidebar = () => {
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors',
+                  'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all font-medium',
                   isActive
-                    ? 'bg-secondary text-secondary-foreground'
-                    : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-secondary',
-                  collapsed && 'justify-center'
+                    ? 'bg-primary text-white shadow-lg'
+                    : 'text-foreground hover:bg-muted hover:text-primary'
                 )}
-                title={collapsed ? item.label : undefined}
               >
                 <Icon className="h-5 w-5 flex-shrink-0" />
-                {!collapsed && (
-                  <span className="text-sm font-medium">{item.label}</span>
-                )}
+                <span className="text-sm">{item.label}</span>
               </Link>
             );
           })}
 
           {/* Settings Dropdown */}
-          {!collapsed && (
-            <div>
-              <button
-                onClick={() => setSettingsOpen(!settingsOpen)}
-                className={cn(
-                  'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-colors',
-                  location.pathname.startsWith('/settings')
-                    ? 'bg-secondary text-secondary-foreground'
-                    : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-secondary'
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <Settings className="h-5 w-5 flex-shrink-0" />
-                  <span className="text-sm font-medium">Settings</span>
-                </div>
-                {settingsOpen ? (
-                  <ChevronUp className="h-4 w-4" />
-                ) : (
-                  <ChevronDown className="h-4 w-4" />
-                )}
-              </button>
-              
-              {settingsOpen && (
-                <div className="ml-8 mt-1 space-y-1">
-                  {settingsItems.map((item) => {
-                    const isActive = location.pathname === item.path;
-                    return (
-                      <Link
-                        key={item.path}
-                        to={item.path}
-                        className={cn(
-                          'block px-3 py-2 rounded-lg text-sm transition-colors',
-                          isActive
-                            ? 'bg-secondary/50 text-secondary-foreground font-medium'
-                            : 'text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-secondary'
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-
-          {collapsed && (
-            <Link
-              to="/settings/profile"
+          <div>
+            <button
+              onClick={() => setSettingsOpen(!settingsOpen)}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors justify-center',
+                'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-all font-medium',
                 location.pathname.startsWith('/settings')
-                  ? 'bg-secondary text-secondary-foreground'
-                  : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-secondary'
+                  ? 'bg-primary text-white shadow-lg'
+                  : 'text-foreground hover:bg-muted hover:text-primary'
               )}
-              title="Settings"
             >
-              <Settings className="h-5 w-5 flex-shrink-0" />
-            </Link>
-          )}
+              <div className="flex items-center gap-3">
+                <Settings className="h-5 w-5 flex-shrink-0" />
+                <span className="text-sm">Settings</span>
+              </div>
+              {settingsOpen ? (
+                <ChevronUp className="h-4 w-4" />
+              ) : (
+                <ChevronDown className="h-4 w-4" />
+              )}
+            </button>
+            
+            {settingsOpen && (
+              <div className="ml-8 mt-1 space-y-1">
+                {settingsItems.map((item) => {
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className={cn(
+                        'block px-3 py-2 rounded-lg text-sm transition-all',
+                        isActive
+                          ? 'bg-primary/20 text-primary font-semibold'
+                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </nav>
-
-      {/* Collapse Toggle */}
-      <div className="p-2 border-t border-sidebar-border">
-        <button
-          onClick={() => setCollapsed(!collapsed)}
-          className="w-full flex items-center justify-center p-2 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
-        >
-          {collapsed ? (
-            <ChevronRight className="h-5 w-5" />
-          ) : (
-            <ChevronLeft className="h-5 w-5" />
-          )}
-        </button>
-      </div>
     </div>
   );
 };
 
 export default Sidebar;
-
