@@ -14,20 +14,35 @@ import {
   ArrowUpRight,
   TrendingUp,
   Activity,
-  Wallet as WalletIcon
+  Wallet as WalletIcon,
+  RefreshCw
 } from 'lucide-react';
 
 export default function Dashboard() {
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
     loadDashboardData();
+    
+    // Auto-refresh every 10 seconds
+    const interval = setInterval(() => {
+      loadDashboardData(true);
+    }, 10000);
+    
+    return () => clearInterval(interval);
   }, []);
 
-  const loadDashboardData = async () => {
+  const loadDashboardData = async (silent = false) => {
+    if (!silent) {
+      setIsLoading(true);
+    } else {
+      setIsRefreshing(true);
+    }
+
     try {
       const [walletData, transactionsData] = await Promise.all([
         getCurrentUserWallet(),
@@ -37,13 +52,16 @@ export default function Dashboard() {
       setWallet(walletData);
       setTransactions(transactionsData);
     } catch (error: any) {
-      toast({
-        title: 'Error loading dashboard',
-        description: error.message,
-        variant: 'destructive'
-      });
+      if (!silent) {
+        toast({
+          title: 'Error loading dashboard',
+          description: error.message,
+          variant: 'destructive'
+        });
+      }
     } finally {
       setIsLoading(false);
+      setIsRefreshing(false);
     }
   };
 
@@ -53,40 +71,35 @@ export default function Dashboard() {
       description: 'MTN, Airtel, Glo, 9mobile',
       icon: Smartphone,
       path: '/airtime',
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50'
+      gradient: 'from-blue-500 to-blue-600'
     },
     {
       title: 'Data Bundles',
       description: 'SME & CG data plans',
       icon: Wifi,
       path: '/data',
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-50'
+      gradient: 'from-purple-500 to-purple-600'
     },
     {
       title: 'Electricity',
       description: 'Pay your power bills',
       icon: Zap,
       path: '/electricity',
-      color: 'text-yellow-600',
-      bgColor: 'bg-yellow-50'
+      gradient: 'from-yellow-500 to-yellow-600'
     },
     {
       title: 'Cable TV',
       description: 'DSTV, GOTV, Startimes',
       icon: Tv,
       path: '/cable-tv',
-      color: 'text-green-600',
-      bgColor: 'bg-green-50'
+      gradient: 'from-green-500 to-green-600'
     },
     {
       title: 'Betting',
       description: 'Top up betting wallets',
       icon: DollarSign,
       path: '/betting',
-      color: 'text-red-600',
-      bgColor: 'bg-red-50'
+      gradient: 'from-red-500 to-red-600'
     }
   ];
 
@@ -94,7 +107,7 @@ export default function Dashboard() {
     return new Intl.NumberFormat('en-NG', {
       style: 'currency',
       currency: 'NGN',
-      minimumFractionDigits: 2
+      minimumFractionDigits: 0
     }).format(amount);
   };
 
@@ -109,6 +122,25 @@ export default function Dashboard() {
     };
     return labels[type] || type;
   };
+
+  // Calculate stats
+  const todayTransactions = transactions.filter(t => {
+    const today = new Date().toDateString();
+    const txDate = new Date(t.created_at).toDateString();
+    return today === txDate && t.status === 'completed';
+  });
+
+  const todaySales = todayTransactions.reduce((sum, t) => sum + Number(t.total_amount), 0);
+
+  const thisMonthTransactions = transactions.filter(t => {
+    const now = new Date();
+    const txDate = new Date(t.created_at);
+    return txDate.getMonth() === now.getMonth() && 
+           txDate.getFullYear() === now.getFullYear() &&
+           t.status === 'completed';
+  });
+
+  const thisMonthSales = thisMonthTransactions.reduce((sum, t) => sum + Number(t.total_amount), 0);
 
   if (isLoading) {
     return (
@@ -127,7 +159,15 @@ export default function Dashboard() {
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
           <div>
             <h1 className="text-2xl xl:text-4xl font-bold gradient-text">Dashboard</h1>
-            <p className="text-sm xl:text-base text-muted-foreground mt-1">Manage your VTU services</p>
+            <p className="text-sm xl:text-base text-muted-foreground mt-1">
+              Manage your VTU services
+              {isRefreshing && (
+                <span className="ml-2 inline-flex items-center gap-1 text-xs">
+                  <RefreshCw className="h-3 w-3 animate-spin" />
+                  Updating...
+                </span>
+              )}
+            </p>
           </div>
           <Link to="/wallet" className="w-full xl:w-auto">
             <Button size="lg" className="w-full xl:w-auto">
@@ -137,61 +177,73 @@ export default function Dashboard() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 xl:gap-6">
-          <Card className="shadow-elegant">
+        {/* Stats Cards with Glow Effect */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-6">
+          <Card className="shadow-elegant hover:shadow-glow transition-all duration-300 bg-gradient-to-br from-secondary/10 to-secondary/5">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Wallet Balance</CardTitle>
-              <WalletIcon className="h-4 w-4 text-muted-foreground" />
+              <CardTitle className="text-sm font-medium">Today's Sales</CardTitle>
+              <TrendingUp className="h-4 w-4 text-secondary" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{formatCurrency(wallet?.balance || 0)}</div>
+              <div className="text-2xl font-bold text-secondary">{formatCurrency(todaySales)}</div>
+              <p className="text-xs text-muted-foreground mt-1">{todayTransactions.length} transactions</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-elegant hover:shadow-glow transition-all duration-300 bg-gradient-to-br from-primary/10 to-primary/5">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">This Month</CardTitle>
+              <Activity className="h-4 w-4 text-primary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-primary">{formatCurrency(thisMonthSales)}</div>
+              <p className="text-xs text-muted-foreground mt-1">{thisMonthTransactions.length} transactions</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-elegant hover:shadow-glow transition-all duration-300 bg-gradient-to-br from-green-500/10 to-green-500/5">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Wallet Balance</CardTitle>
+              <WalletIcon className="h-4 w-4 text-green-600" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-green-600">{formatCurrency(wallet?.balance || 0)}</div>
               <p className="text-xs text-muted-foreground mt-1">Available balance</p>
             </CardContent>
           </Card>
 
-          <Card className="shadow-elegant">
+          <Card className="shadow-elegant hover:shadow-glow transition-all duration-300 bg-gradient-to-br from-orange-500/10 to-orange-500/5">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Transactions</CardTitle>
-              <Activity className="h-4 w-4 text-muted-foreground" />
+              <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+              <Activity className="h-4 w-4 text-orange-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{transactions.length}</div>
-              <p className="text-xs text-muted-foreground mt-1">Recent activities</p>
-            </CardContent>
-          </Card>
-
-          <Card className="shadow-elegant">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">This Month</CardTitle>
-              <TrendingUp className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(
-                  transactions
-                    .filter(t => t.status === 'completed')
-                    .reduce((sum, t) => sum + Number(t.total_amount), 0)
-                )}
-              </div>
-              <p className="text-xs text-muted-foreground mt-1">Total spent</p>
+              <div className="text-2xl font-bold text-orange-600">1</div>
+              <p className="text-xs text-muted-foreground mt-1">Active account</p>
             </CardContent>
           </Card>
         </div>
 
+        {/* Quick Services */}
         <div>
-          <h2 className="text-2xl font-bold mb-6">Quick Services</h2>
-          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <h2 className="text-xl xl:text-2xl font-bold mb-4 xl:mb-6">Quick Services</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6">
             {services.map((service) => {
               const Icon = service.icon;
               return (
                 <Link key={service.path} to={service.path}>
-                  <Card className="shadow-elegant hover:shadow-glow transition-all duration-300 cursor-pointer group">
+                  <Card className="shadow-elegant hover:shadow-glow transition-all duration-300 cursor-pointer group overflow-hidden">
+                    <div className={`h-2 bg-gradient-to-r ${service.gradient}`} />
                     <CardHeader>
-                      <div className={`w-12 h-12 rounded-lg ${service.bgColor} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                        <Icon className={`h-6 w-6 ${service.color}`} />
+                      <div className="flex items-center gap-4">
+                        <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${service.gradient} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                          <Icon className="h-6 w-6 text-white" />
+                        </div>
+                        <div>
+                          <CardTitle className="text-lg">{service.title}</CardTitle>
+                          <CardDescription className="text-xs">{service.description}</CardDescription>
+                        </div>
                       </div>
-                      <CardTitle>{service.title}</CardTitle>
-                      <CardDescription>{service.description}</CardDescription>
                     </CardHeader>
                     <CardContent>
                       <Button variant="ghost" className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
@@ -206,12 +258,16 @@ export default function Dashboard() {
           </div>
         </div>
 
+        {/* Recent Transactions - Real-time Feed */}
         <Card className="shadow-elegant">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Recent Transactions</CardTitle>
-                <CardDescription>Your latest activities</CardDescription>
+                <CardTitle className="flex items-center gap-2">
+                  Recent Transactions
+                  {isRefreshing && <RefreshCw className="h-4 w-4 animate-spin text-muted-foreground" />}
+                </CardTitle>
+                <CardDescription>Last 5 transactions (auto-updates every 10s)</CardDescription>
               </div>
               <Link to="/transactions">
                 <Button variant="outline" size="sm">
@@ -228,7 +284,7 @@ export default function Dashboard() {
                 <p className="text-sm mt-1">Start using our services to see your transaction history</p>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {transactions.map((transaction) => (
                   <div
                     key={transaction.id}
@@ -248,10 +304,10 @@ export default function Dashboard() {
                       <span
                         className={`text-xs px-2 py-1 rounded-full ${
                           transaction.status === 'completed'
-                            ? 'bg-success/10 text-success'
+                            ? 'bg-green-100 text-green-700'
                             : transaction.status === 'pending'
-                            ? 'bg-yellow-500/10 text-yellow-600'
-                            : 'bg-destructive/10 text-destructive'
+                            ? 'bg-yellow-100 text-yellow-700'
+                            : 'bg-red-100 text-red-700'
                         }`}
                       >
                         {transaction.status}
@@ -267,3 +323,4 @@ export default function Dashboard() {
     </div>
   );
 }
+

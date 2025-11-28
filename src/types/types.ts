@@ -42,6 +42,11 @@ export interface Profile {
   account_number: string | null;
   account_name: string | null;
   transaction_pin: string | null;
+  margin_airtime: number;
+  margin_data: number;
+  margin_electricity: number;
+  margin_cable_tv: number;
+  margin_betting: number;
   api_key: string | null;
   api_secret_hash: string | null;
   is_api_user: boolean;

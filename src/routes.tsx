@@ -8,6 +8,10 @@ import Admin from './pages/Admin';
 import APIAccess from './pages/APIAccess';
 import APIDocs from './pages/APIDocs';
 import Settings from './pages/Settings';
+import ProfileSettings from './pages/settings/Profile';
+import PasswordSettings from './pages/settings/Password';
+import PINSettings from './pages/settings/PIN';
+import PricingSettings from './pages/settings/Pricing';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -59,6 +63,30 @@ const routes: RouteConfig[] = [
     path: '/settings',
     element: <Settings />,
     visible: true
+  },
+  {
+    name: 'Profile Settings',
+    path: '/settings/profile',
+    element: <ProfileSettings />,
+    visible: false
+  },
+  {
+    name: 'Password Settings',
+    path: '/settings/password',
+    element: <PasswordSettings />,
+    visible: false
+  },
+  {
+    name: 'PIN Settings',
+    path: '/settings/pin',
+    element: <PINSettings />,
+    visible: false
+  },
+  {
+    name: 'Pricing Settings',
+    path: '/settings/pricing',
+    element: <PricingSettings />,
+    visible: false
   },
   {
     name: 'Admin',

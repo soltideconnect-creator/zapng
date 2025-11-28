@@ -1,35 +1,29 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { supabase } from '@/db/supabase';
+import { Link, useLocation } from 'react-router-dom';
 import { getCurrentUserProfile, getWalletBalance } from '@/db/api';
 import type { Profile } from '@/types/types';
 import {
   Zap,
   LayoutDashboard,
   Wallet,
-  Phone,
-  Wifi,
-  Lightbulb,
-  Tv,
-  Gamepad2,
+  ShoppingBag,
   History,
   Code,
   Settings,
-  LogOut,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   AlertCircle
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 
 const Sidebar = () => {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [balance, setBalance] = useState<number>(0);
   const [collapsed, setCollapsed] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
     loadProfile();
@@ -58,11 +52,6 @@ const Sidebar = () => {
     }
   };
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate('/login');
-  };
-
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-NG', {
       style: 'currency',
@@ -75,12 +64,17 @@ const Sidebar = () => {
 
   const menuItems = [
     { path: '/', icon: LayoutDashboard, label: 'Dashboard' },
+    { path: '/airtime', icon: ShoppingBag, label: 'Services' },
     { path: '/wallet', icon: Wallet, label: 'Fund Wallet' },
-    { path: '/airtime', icon: Phone, label: 'Airtime' },
-    { path: '/data', icon: Wifi, label: 'Data' },
-    { path: '/transactions', icon: History, label: 'Transactions' },
+    { path: '/transactions', icon: History, label: 'Transaction History' },
     { path: '/api-access', icon: Code, label: 'API Access' },
-    { path: '/settings', icon: Settings, label: 'Settings' },
+  ];
+
+  const settingsItems = [
+    { path: '/settings/profile', label: 'Profile' },
+    { path: '/settings/password', label: 'Password' },
+    { path: '/settings/pin', label: 'Transaction PIN' },
+    { path: '/settings/pricing', label: 'My Pricing' },
   ];
 
   return (
@@ -179,41 +173,87 @@ const Sidebar = () => {
               </Link>
             );
           })}
+
+          {/* Settings Dropdown */}
+          {!collapsed && (
+            <div>
+              <button
+                onClick={() => setSettingsOpen(!settingsOpen)}
+                className={cn(
+                  'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-colors',
+                  location.pathname.startsWith('/settings')
+                    ? 'bg-secondary text-secondary-foreground'
+                    : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-secondary'
+                )}
+              >
+                <div className="flex items-center gap-3">
+                  <Settings className="h-5 w-5 flex-shrink-0" />
+                  <span className="text-sm font-medium">Settings</span>
+                </div>
+                {settingsOpen ? (
+                  <ChevronUp className="h-4 w-4" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" />
+                )}
+              </button>
+              
+              {settingsOpen && (
+                <div className="ml-8 mt-1 space-y-1">
+                  {settingsItems.map((item) => {
+                    const isActive = location.pathname === item.path;
+                    return (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        className={cn(
+                          'block px-3 py-2 rounded-lg text-sm transition-colors',
+                          isActive
+                            ? 'bg-secondary/50 text-secondary-foreground font-medium'
+                            : 'text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-secondary'
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {collapsed && (
+            <Link
+              to="/settings/profile"
+              className={cn(
+                'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors justify-center',
+                location.pathname.startsWith('/settings')
+                  ? 'bg-secondary text-secondary-foreground'
+                  : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-secondary'
+              )}
+              title="Settings"
+            >
+              <Settings className="h-5 w-5 flex-shrink-0" />
+            </Link>
+          )}
         </div>
       </nav>
 
-      {/* Logout Button */}
-      <div className="p-2 border-t border-sidebar-border">
-        <Button
-          onClick={handleLogout}
-          variant="ghost"
-          className={cn(
-            'w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10',
-            collapsed && 'justify-center px-2'
-          )}
-        >
-          <LogOut className="h-5 w-5 flex-shrink-0" />
-          {!collapsed && <span className="ml-3">Logout</span>}
-        </Button>
-      </div>
-
       {/* Collapse Toggle */}
       <div className="p-2 border-t border-sidebar-border">
-        <Button
+        <button
           onClick={() => setCollapsed(!collapsed)}
-          variant="ghost"
-          size="icon"
-          className="w-full text-sidebar-foreground hover:bg-sidebar-accent"
+          className="w-full flex items-center justify-center p-2 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
         >
           {collapsed ? (
             <ChevronRight className="h-5 w-5" />
           ) : (
             <ChevronLeft className="h-5 w-5" />
           )}
-        </Button>
+        </button>
       </div>
     </div>
   );
 };
 
 export default Sidebar;
+
