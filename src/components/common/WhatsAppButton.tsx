@@ -6,16 +6,26 @@ export default function WhatsAppButton() {
   
   const handleWhatsAppClick = () => {
     const text = encodeURIComponent(message);
-    const url = `https://wa.me/${whatsappNumber}?text=${text}`;
     
-    // Create a temporary anchor element and click it
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    // Try multiple methods to ensure it works
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    
+    if (isMobile) {
+      // On mobile, use whatsapp:// protocol to open app directly
+      window.location.href = `whatsapp://send?phone=${whatsappNumber}&text=${text}`;
+    } else {
+      // On desktop, use web.whatsapp.com directly
+      const url = `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${text}`;
+      
+      // Create a temporary anchor element and click it
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
   };
 
   return (
