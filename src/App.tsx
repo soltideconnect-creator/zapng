@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, RequireAuth } from 'miaoda-auth-react';
 import { supabase } from '@/db/supabase';
 import { Toaster } from '@/components/ui/toaster';
@@ -7,12 +8,24 @@ import TopBar from '@/components/common/TopBar';
 import MobileNav from '@/components/common/MobileNav';
 import routes from './routes';
 
+// Scroll to top component
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 const App = () => {
   return (
     <Router>
       <AuthProvider client={supabase}>
         <Toaster />
         <RequireAuth whiteList={['/login']}>
+          <ScrollToTop />
           <div className="flex min-h-screen">
             <Sidebar />
             <div className="flex-1 flex flex-col">

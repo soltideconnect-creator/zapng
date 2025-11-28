@@ -7,6 +7,7 @@ import Electricity from './pages/Electricity';
 import CableTV from './pages/CableTV';
 import Betting from './pages/Betting';
 import Transactions from './pages/Transactions';
+import TransactionSuccess from './pages/TransactionSuccess';
 import Admin from './pages/Admin';
 import APIAccess from './pages/APIAccess';
 import APIDocs from './pages/APIDocs';
@@ -72,6 +73,12 @@ const routes: RouteConfig[] = [
     path: '/transactions',
     element: <Transactions />,
     visible: true
+  },
+  {
+    name: 'Transaction Success',
+    path: '/success/:id',
+    element: <TransactionSuccess />,
+    visible: false
   },
   {
     name: 'API Access',

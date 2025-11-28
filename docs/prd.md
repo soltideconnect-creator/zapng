@@ -1,4 +1,4 @@
-# Nigerian VTU & Bills Payment SaaS Requirements Document
+# Nigerian VTU & Bills Payment SaaS Requirements Document (FINAL VERSION)
 
 ## 1. Application Overview
 
@@ -27,8 +27,10 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 
 ### 2.3 Electricity Bill Payment
 - Supported Companies: IKEJA Electric,EEDC, PHCN, ABUJA, KADUNA, etc.
-- Function: Meter number payment\n\n### 2.4 Cable TV Subscription\n- Supported Platforms: DSTV, GOTV, Startimes
-- Function: Subscription renewal\n- Brand Display: Use official DSTV, GOtv, Startimes logos
+- Function: Meter number payment\n\n### 2.4 Cable TV Subscription
+- Supported Platforms: DSTV, GOTV, Startimes
+- Function: Subscription renewal
+- Brand Display: Use official DSTV, GOtv, Startimes logos
 
 ### 2.5 Betting Wallet Top-up
 - Supported Platforms: Bet9ja, Sportybet, etc.
@@ -38,14 +40,15 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 ### 3.1 User Authentication System
 - Reseller registration and login
 - Implement email/password authentication using NextAuth v5
-- Google OAuth is prohibited\n- Top-right header displays username and red logout button
+- Google OAuth is prohibited
 
-### 3.2 Header Section (Top-right)
-- Display: 'Hello, [Username]' + current wallet balance in bold orange (₦)
+### 3.2 Header Section (Top-right) - UPDATED
+- Display: 'Hello, [Username]' (e.g., 'Hello, Solomon') + current wallet balance in bold orange (₦)
 - Real-time balance display
 - Low balance warning: Red sticky banner when balance < ₦5,000
-- Red 'Logout' button with icon\n
-### 3.3Wallet System
+- Red 'Logout' button with icon\n- Header must be visible and persistent across all pages
+
+### 3.3 Wallet System
 - Naira (₦) balance display (persistent in top-right header)
 - Recharge history\n- Balance change tracking
 - Low balance alert: Red banner when balance < ₦5,000
@@ -54,7 +57,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Supported Payment Gateways: Monnify, Paystack, Flutterwave, Squad
 - Complete webhook receiving and verification mechanism
 - Real-time recharge status updates
-\n### 3.5 Reseller Dashboard (Overhauled)
+\n### 3.5 Reseller Dashboard (OVERHAULED - FINAL VERSION)
 - PiggyVest/Risevest color scheme (Deep blue #0F172A + Orange accent #FB923C)
 - Glowing card effects with subtle animations
 - 4 Glowing Statistic Cards:\n  - Today's Sales
@@ -62,13 +65,14 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
   - Total Users
   - Wallet Balance
 - Real-time last 5 transactions feed (auto-refresh every 10 seconds)
-- Quick service access\n- Orange glow animations applied throughout
+- Quick service access cards
+- Orange glow animations applied throughout
 
 ### 3.6 Transaction Management
 - Complete transaction history\n- CSV export function\n- Transaction status tracking
 - Network logo + color display on transaction history rows
 
-### 3.7 Transaction Success Page
+### 3.7 Transaction Success Page - UPDATED
 - Route: /success/[id]
 - Big green checkmark + 'Transaction Successful!' message
 - Display all transaction details\n- 'Share on WhatsApp' button with pre-filled message
@@ -81,24 +85,28 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 \n### 3.9 Profit Margin Settings
 - Admin can set 5-30% profit margin for each service
 - Tier-3 resellers can add ₦2-₦20 extra markup on top of platform pricing
-- 'My Pricing / Margins' page in Settings menu
+-'My Pricing / Margins' page in Settings menu
 
 ### 3.10 PWA Features
-- Installable to device\n- Offline access to history
+- Installable to device
+- Offline access to history
 - Native app experience
-- Mobile bottom navigation bar (Dashboard, Services, History, Wallet, Settings)
-\n### 3.11 Mobile Bottom Navigation Bar
+\n### 3.11 Mobile Bottom Navigation Bar - UPDATED
 - Fixed at bottom on screens < 768px
 - 5 Icons (using Lucide React icons):
   - Home (Dashboard)
-  - Services\n  - History (Transaction History)
+  - Services
+  - History (Transaction History)
   - Wallet (Fund Wallet)
-  - Settings\n\n### 3.12 SIM Gateway Integration
+  - Settings\n- Must be fully visible and functional
+
+### 3.12 SIM Gateway Integration
 - Reserved SIM gateway interface
 - Placeholder functions for future integration
-\n### 3.13 API Access Feature
+
+### 3.13 API Access Feature
 - 'API Access' menu in dashboard (visible only after login)
-- One-click API Key generation (100% functional)
+- One-click API Key generation (100% functional - MUST WORK)
   - Click 'Generate API Key' button to auto-generate
   - api_key: UUID format
   - api_secret: 64-character random string
@@ -110,8 +118,7 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 - Airtime: Cost +₦2-₦5 profit\n- Data bundles: Cost + ₦10-₦30 profit
 - Electricity/Cable TV: Cost + ₦20-₦50 profit
 - Platform retains 70-90% profit, API users get small profit
-
-### 3.15 API Documentation Page
+\n### 3.15 API Documentation Page
 - Public access URL: zap.ng/api/docs or app.zap.ng/api/docs
 - Beautiful page design using Swagger UI or Paystack-style documentation
 - Complete API endpoint descriptions and code examples
@@ -133,66 +140,88 @@ A comprehensive VTU (Virtual Top-Up) and bills payment SaaS platform targeting t
 \n### 3.19 Auto-upgrade Path
 - Monitor API user monthly transaction volume
 - Auto-send upgrade email when monthly volume exceeds ₦5,000,000
-- Guide upgrade to Tier-2 for2x profit\n
-### 3.20 Settings Section (4 Complete Pages)
-Create4 pages under /settings:
-\n#### 3.20.1 Change Transaction PIN
-- 4-digit PIN input
+- Guide upgrade to Tier-2 for 2x profit\n
+### 3.20 Settings Section - COMPLETE (4 PAGES)
+Create 4 complete pages under /settings:
+\n#### 3.20.1 Change Transaction PIN (/settings/change-pin)
+- Current PIN verification
+- 4-digit new PIN input
 - Confirm new PIN field
 - Validation and update functionality
+- Toast notification on success/error
 
-#### 3.20.2 Change Password
+#### 3.20.2 Change Password (/settings/change-password)
 - Current password verification
 - New password input
-- Confirm new password\n\n#### 3.20.3 Update Profile
+- Confirm new password\n- Password strength validation
+- Toast notification on success/error
+
+#### 3.20.3 Update Profile (/settings/update-profile)
 - Name field
 - Phone number field
 - Bank information for withdrawals:\n  - Bank name
   - Account number
   - Account name
-\n#### 3.20.4 My Pricing / Margins\n- Tier-3 resellers can add ₦2-₦20 extra markup per service
-- Service-wise markup configuration
-- Save and apply changes
+- Save button with loading state
+- Toast notification on success/error
 
-### 3.21 Sidebar Menu Structure (Reorganized)
-Exact order:
+#### 3.20.4 My Pricing / Margins (/settings/pricing)
+- Tier-3 resellers can add ₦2-₦20 extra markup per service
+- Service-wise markup configuration:\n  - Airtime markup\n  - Data bundle markup
+  - Electricity markup
+  - Cable TV markup
+  - Betting wallet markup
+- Save and apply changes\n- Toast notification on success/error
+
+### 3.21 Sidebar Menu Structure - REORGANIZED (EXACT ORDER)
 - Dashboard
 - Services
-- Fund Wallet
-- Transaction History
+- Fund Wallet\n- Transaction History
 - API Access
-- Settings (dropdown with 4 sub-pages)
+- Settings (dropdown with 4 sub-pages):\n  - Change Transaction PIN
+  - Change Password
+  - Update Profile
+  - My Pricing / Margins
 - Logout (bottom, red button)
+- All navigation buttons must be fully visible and functional
 
-### 3.22 Telco Branding Implementation
+### 3.22 Telco Branding Implementation - APPLIED EVERYWHERE
 \n#### 3.22.1 Airtime Page
--4 big cards with network branding:\n  - MTN: Yellow background + MTN logo
+- 4 big cards with network branding:
+  - MTN: Yellow background + MTN logo
   - Airtel: Red background + Airtel logo
   - Glo: Green background + Glo logo
-  - 9mobile: Green background + 9mobile logo\n
-#### 3.22.2 Data Page
+  - 9mobile: Green background + 9mobile logo
+\n#### 3.22.2 Data Page
 - Same 4 colored cards with network logo\n- Plan list displayed inside each card
-
-#### 3.22.3 Transaction History
+\n#### 3.22.3 Transaction History
 - Show network logo + brand color on each transaction row
-\n### 3.23 Professional Polish Features
-\n#### 3.23.1 Toast Notifications
-- Display for EVERY action (success, error, loading)
+
+### 3.23 Professional Polish Features - FINAL IMPLEMENTATION
+
+#### 3.23.1 Toast Notifications\n- Display for EVERY action (success, error, loading)
 - Consistent styling across platform
-\n#### 3.23.2 Loading States
+- Must appear on all operations:\n  - Login/Logout
+  - Wallet recharge
+  - Service purchases
+  - Settings updates
+  - API key generation
+
+#### 3.23.2 Loading States
 - Loading spinners on all buttons during submission
 - Loading spinners on all forms during processing
-\n#### 3.23.3 Navigation Enhancement
+- Page loading indicators
+
+#### 3.23.3 Navigation Enhancement
 - Auto scroll to top after every navigation
 - Smooth transitions between pages
-
-#### 3.23.4 API Key Generation
+\n#### 3.23.4 API Key Generation
 - Must work 100% reliably
 - Proper error handling
-- Success confirmation\n
-## 4. Technology Stack
+- Success confirmation with toast
 
-### 4.1 Frontend Framework
+## 4. Technology Stack
+\n### 4.1 Frontend Framework
 - Next.js 15 App Router
 - TypeScript
 - Tailwind CSS
@@ -203,8 +232,8 @@ Exact order:
 - Supabase PostgreSQL
 \n### 4.3 Authentication System
 - NextAuth v5\n\n### 4.4 Prohibited Technologies
-- Do NOT use: Stripe, Clerk, Prisma, Firebase\n
-## 5. Database Schema Updates
+- Do NOT use: Stripe, Clerk, Prisma, Firebase
+\n## 5. Database Schema Updates
 
 ### 5.1 users Table - New Fields
 - api_key (unique) - API key (UUID format)
@@ -212,13 +241,13 @@ Exact order:
 - webhook_url - User-configured webhook URL
 - is_api_user - Identifies API users
 - transaction_pin - 4-digit transaction PIN (encrypted)
-- bank_name - Bank name
-- account_number - Bank account number
+- bank_name - Bank name\n- account_number - Bank account number
 - account_name - Account holder name
 \n### 5.2 New api_requests Table
 - For API rate limiting tracking
 - Records request time, user ID, endpoint, etc.
-\n## 6. Deliverable Files Checklist
+
+## 6. Deliverable Files Checklist - COMPLETE IMPLEMENTATION
 
 ### 6.1 Database Schema Files
 - Drizzle schema definitions
@@ -228,16 +257,18 @@ Exact order:
 ### 6.2 Wallet Recharge Page
 - 4 payment gateway buttons (Monnify, Paystack, Flutterwave, Squad)
 \n### 6.3 Service Pages
-- Airtime recharge page (with official network logos and colors)
-- Data bundle purchase page (with official network logos and colors)
+- Airtime recharge page (with official network logos and colors -4 big cards)
+- Data bundle purchase page (with official network logos and colors - 4 big cards)
 - Electricity payment page\n- Cable TV subscription page (with DSTV, GOtv, Startimes official logos)
-- Betting wallet top-up page\n- All pages require transaction PIN verification
+- Betting wallet top-up page
+- All pages require transaction PIN verification
 
 ### 6.4 API Access Page
-- API Access menu page\n- One-click API Key generation (100% functional)
+- API Access menu page\n- One-click API Key generation (100% functional - MUST WORK)
 - API key display and management interface (show once, provide copy button)
 - Webhook URL configuration interface
-\n### 6.5 API Documentation Page
+
+### 6.5 API Documentation Page
 - Public API documentation page (zap.ng/api/docs)
 - Detailed descriptions of all API endpoints
 - Code examples in PHP, Node.js, Python, Laravel\n- Beautiful documentation design style
@@ -256,35 +287,40 @@ Exact order:
 - Squad webhook handler route
 - API user webhook push route
 
-### 6.8 Settings Pages (4 Complete Pages)
-- Change Transaction PIN page (/settings/change-pin)
-- Change Password page (/settings/change-password)
-- Update Profile page (/settings/update-profile) - includes bank account form
-- My Pricing / Margins page (/settings/pricing)
-\n### 6.9 Transaction Success Page
+### 6.8 Settings Pages - ALL4 COMPLETE PAGES
+- Change Transaction PIN page(/settings/change-pin) - COMPLETE
+- Change Password page (/settings/change-password) - COMPLETE
+- Update Profile page (/settings/update-profile) - includes bank account form - COMPLETE
+- My Pricing / Margins page (/settings/pricing) - COMPLETE
+\n### 6.9 Transaction Success Page - UPDATED
 - Route: /success/[id]
-- Transaction success message
-- 'Share on WhatsApp' button\n- 'Back to Dashboard' button
+- Big green checkmark + 'Transaction Successful!' message
+- Show all transaction details
+- 'Share on WhatsApp' button (pre-filled message)
+- 'Back to Dashboard' button
 
-### 6.10 Dashboard Page (Overhauled)
+### 6.10 Dashboard Page - OVERHAULED
 - Real-time last 5 transactions feed (auto-refresh every 10s)
-- 4 glowing statistic cards with orange glow animations
+- 4 glowing statistic cards with orange glow animations:\n  - Today's Sales
+  - This Month
+  - Total Users
+  - Wallet Balance
 - Quick service access cards
-\n### 6.11 Header Component
-- Top-right section with username greeting\n- Bold orange wallet balance display
+\n### 6.11 Header Component - UPDATED
+- Top-right section with username greeting ('Hello, Solomon')
+- Bold orange wallet balance display
 - Red logout button with icon
 - Low balance banner (sticky, red) when balance < ₦5,000
 
-### 6.12 Mobile Bottom Navigation Component
+### 6.12 Mobile Bottom Navigation Component - UPDATED
 - Fixed bottom navigation for screens < 768px
-- 5 navigation items with Lucide React icons
+- 5 navigation items with Lucide React icons\n- Must be fully visible and functional
 \n### 6.13 SIM Gateway Placeholder File
 - File path: lib/gateway.ts
 - Functions:\n  - sendAirtime(network, phone, amount, port)\n  - sendData(network, phone, planCode, port)
   - payElectricity(meterNumber, amount, disco, port)
   - payCable(subscriptionId, amount, provider, port)
-
-### 6.14 API Rate Limiting Middleware
+\n### 6.14 API Rate Limiting Middleware
 - Rate limit checking logic
 - Request tracking based on api_requests table
 \n### 6.15 Auto-upgrade Email Template
@@ -308,16 +344,25 @@ Exact order:
 - Service worker file
 - Mobile bottom navigation configuration
 
-### 6.19 Toast Notification System
+### 6.19 Toast Notification System - COMPLETE
 - Toast component for all actions
 - Success, error, and loading states
-- Consistent styling\n
-### 6.20 Loading Spinner Components
+- Consistent styling\n- Must appear on EVERY action
+
+### 6.20 Loading Spinner Components - COMPLETE
 - Button loading states
 - Form loading states
 - Page loading states
 
-### 6.21 Deployment Documentation
+### 6.21 Navigation Enhancement - COMPLETE
+- Auto scroll to top after every navigation
+- Smooth page transitions
+
+### 6.22 Sidebar Navigation - UPDATED
+- All navigation buttons must be fully visible
+- Exact menu order as specified in3.21\n- Dropdown functionality for Settings menu
+
+### 6.23 Deployment Documentation
 - Vercel deployment instructions
 - Supabase configuration guide
 - API service deployment guide
@@ -350,11 +395,12 @@ Exact order:
 - Mobile bottom navigation bar: Dashboard, Services, History, Wallet, Settings
 - API documentation page uses beautiful design similar to Paystack docs, with clear and readable code examples
 - Auto scroll to top after every navigation
-\n## 9. Deployment Requirements
+- All sidebar navigation buttons must be fully visible
+
+## 9. Deployment Requirements
 
 ### 9.1 Deployment Timeline
-- All files can be deployed within 2 hours
-- Code is ready to use, no additional configuration needed
+- All files can be deployed within 2 hours\n- Code is ready to use, no additional configuration needed
 - Launch-ready for1,000 resellers next week
 
 ### 9.2 Deployment Platform
@@ -372,4 +418,18 @@ Exact order:
 - High-volume users automatically guided to upgrade to higher profit tiers
 \n## 11. Implementation Priority
 
-All features must be implemented immediately in one go. No phases, no excuses. This is the FINAL version before launch. ZapNG must look and feel like the biggest VTU platform in Nigeria TODAY.
+**FINAL VERSION - NO PHASES, NO EXCUSES**
+
+All features must be implemented immediately in one go. This is the FINAL version before launch. Every single feature listed above must be 100% functional:\n
+1. Header with username, balance, and logout button
+2. All4 Settings pages fully functional
+3. Mobile bottom navigation bar
+4. Dashboard overhaul with real-time transactions
+5. Transaction success page with WhatsApp sharing
+6. Reorganized sidebar menu\n7. Telco branding on all service pages
+8. Toast notifications on every action
+9. Loading spinners on all buttons/forms
+10. Auto scroll to top on navigation
+11. API key generation working 100%
+12. All navigation buttons visible
+\nZapNG must look and feel like the biggest VTU platform in Nigeria TODAY. Launch-ready for 1,000 resellers next week.

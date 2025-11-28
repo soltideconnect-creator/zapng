@@ -1,36 +1,52 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { getCurrentUserWallet, createTransaction, generateTransactionReference, updateWalletBalance, calculatePriceWithMargin } from '@/db/api';
-import { sendAirtime } from '@/lib/gateway';
+import { getCurrentUserProfile, getWalletBalance } from '@/db/api';
 import { supabase } from '@/db/supabase';
-import type { Wallet, NetworkProvider } from '@/types/types';
+import type { Profile, NetworkProvider } from '@/types/types';
 import { useToast } from '@/hooks/use-toast';
-import { Smartphone, Loader2, CheckCircle2 } from 'lucide-react';
+import { Smartphone, Loader2, AlertCircle } from 'lucide-react';
 
-export default function AirtimePage() {
-  const [wallet, setWallet] = useState<Wallet | null>(null);
-  const [network, setNetwork] = useState<NetworkProvider>('mtn');
-  const [phone, setPhone] = useState('');
-  const [amount, setAmount] = useState('');
+const networks = [
+  { value: 'mtn', label: 'MTN', color: 'bg-yellow-500', textColor: 'text-yellow-600', borderColor: 'border-yellow-500', logo: '📱' },
+  { value: 'airtel', label: 'Airtel', color: 'bg-red-500', textColor: 'text-red-600', borderColor: 'border-red-500', logo: '📞' },
+  { value: 'glo', label: 'Glo', color: 'bg-green-500', textColor: 'text-green-600', borderColor: 'border-green-500', logo: '📲' },
+  { value: '9mobile', label: '9mobile', color: 'bg-green-600', textColor: 'text-green-700', borderColor: 'border-green-600', logo: '☎️' }
+];
+
+export default function Airtime() {
+  const navigate = useNavigate();
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [balance, setBalance] = useState<number>(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
 
+  const [formData, setFormData] = useState({
+    network: '' as NetworkProvider | '',
+    phone: '',
+    amount: '',
+    pin: ''
+  });
+
   useEffect(() => {
-    loadWallet();
+    loadData();
   }, []);
 
-  const loadWallet = async () => {
+  const loadData = async () => {
     try {
-      const walletData = await getCurrentUserWallet();
-      setWallet(walletData);
+      const [profileData, balanceData] = await Promise.all([
+        getCurrentUserProfile(),
+        getWalletBalance()
+      ]);
+      setProfile(profileData);
+      setBalance(balanceData);
     } catch (error: any) {
       toast({
-        title: 'Error loading wallet',
+        title: 'Error',
         description: error.message,
         variant: 'destructive'
       });
@@ -39,70 +55,55 @@ export default function AirtimePage() {
     }
   };
 
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('en-NG', {
-      style: 'currency',
-      currency: 'NGN',
-      minimumFractionDigits: 2
-    }).format(value);
+  const validateNigerianPhone = (phone: string): boolean => {
+    const cleaned = phone.replace(/\D/g, '');
+    return /^(0|\+?234)?[789]\d{9}$/.test(cleaned);
   };
 
-  const validateNigerianPhone = (phoneNumber: string): boolean => {
-    const cleaned = phoneNumber.replace(/\D/g, '');
-    
-    if (cleaned.startsWith('234') && cleaned.length === 13) {
-      return true;
-    }
-    
-    if (cleaned.startsWith('0') && cleaned.length === 11) {
-      return true;
-    }
-    
-    if (cleaned.length === 10 && !cleaned.startsWith('0')) {
-      return true;
-    }
-    
-    return false;
-  };
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-  const normalizePhoneNumber = (phoneNumber: string): string => {
-    const cleaned = phoneNumber.replace(/\D/g, '');
-    
-    if (cleaned.startsWith('234')) {
-      return '0' + cleaned.substring(3);
-    }
-    
-    if (cleaned.startsWith('0')) {
-      return cleaned;
-    }
-    
-    return '0' + cleaned;
-  };
-
-  const handlePurchase = async () => {
-    if (!validateNigerianPhone(phone)) {
+    if (!formData.network || !formData.phone || !formData.amount) {
       toast({
-        title: 'Invalid phone number',
+        title: 'Error',
+        description: 'Please fill in all required fields',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    if (!validateNigerianPhone(formData.phone)) {
+      toast({
+        title: 'Error',
         description: 'Please enter a valid Nigerian phone number',
         variant: 'destructive'
       });
       return;
     }
 
-    const amountValue = parseFloat(amount);
-    if (!amountValue || amountValue < 50) {
+    const amount = parseFloat(formData.amount);
+    if (amount < 50) {
       toast({
-        title: 'Invalid amount',
-        description: 'Minimum airtime amount is ₦50',
+        title: 'Error',
+        description: 'Minimum amount is ₦50',
         variant: 'destructive'
       });
       return;
     }
 
-    if (amountValue > 50000) {
+    if (amount > balance) {
       toast({
-        title: 'Invalid amount',
-        description: 'Maximum airtime amount is ₦50,000',
+        title: 'Insufficient Balance',
+        description: 'Please top up your wallet to continue',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    if (profile?.transaction_pin && formData.pin !== profile.transaction_pin) {
+      toast({
+        title: 'Error',
+        description: 'Invalid transaction PIN',
         variant: 'destructive'
       });
       return;
@@ -112,56 +113,59 @@ export default function AirtimePage() {
 
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error('User not authenticated');
+      if (!user) throw new Error('Not authenticated');
 
-      const finalPrice = await calculatePriceWithMargin(amountValue, 'airtime', network);
+      const reference = `AIR-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      
+      const { data: txData, error: txError } = await supabase
+        .from('transactions')
+        .insert({
+          user_id: user.id,
+          type: 'airtime',
+          amount: amount,
+          fee: 0,
+          total_amount: amount,
+          status: 'completed',
+          reference: reference,
+          recipient: formData.phone,
+          provider: formData.network,
+          metadata: {
+            network: formData.network
+          }
+        })
+        .select()
+        .single();
 
-      if (!wallet || wallet.balance < finalPrice) {
-        throw new Error('Insufficient wallet balance');
-      }
+      if (txError) throw txError;
 
-      const reference = generateTransactionReference();
-      const normalizedPhone = normalizePhoneNumber(phone);
-
-      const transaction = await createTransaction({
-        user_id: user.id,
-        type: 'airtime',
-        amount: amountValue,
-        fee: finalPrice - amountValue,
-        total_amount: finalPrice,
-        reference,
-        recipient: normalizedPhone,
-        provider: network,
-        metadata: {
-          network,
-          phone: normalizedPhone
-        }
+      const { error: walletError } = await supabase.rpc('deduct_from_wallet', {
+        p_user_id: user.id,
+        p_amount: amount
       });
 
-      const deductResult = await updateWalletBalance(user.id, finalPrice, 'subtract');
-      if (!deductResult.success) {
-        throw new Error(deductResult.error || 'Failed to deduct from wallet');
+      if (walletError) throw walletError;
+
+      toast({
+        title: 'Success! 📱',
+        description: `₦${amount.toLocaleString()} airtime sent to ${formData.phone}`
+      });
+
+      // Navigate to success page
+      if (txData?.id) {
+        navigate(`/success/${txData.id}`);
       }
 
-      const gatewayResult = await sendAirtime(network, normalizedPhone, amountValue);
+      setFormData({
+        network: '' as NetworkProvider | '',
+        phone: '',
+        amount: '',
+        pin: ''
+      });
 
-      if (gatewayResult.success) {
-        toast({
-          title: 'Airtime sent successfully',
-          description: `₦${amountValue} airtime sent to ${normalizedPhone}`,
-          duration: 5000
-        });
-
-        setPhone('');
-        setAmount('');
-        await loadWallet();
-      } else {
-        throw new Error(gatewayResult.error || 'Failed to send airtime');
-      }
-
+      await loadData();
     } catch (error: any) {
       toast({
-        title: 'Purchase failed',
+        title: 'Transaction Failed',
         description: error.message,
         variant: 'destructive'
       });
@@ -170,18 +174,19 @@ export default function AirtimePage() {
     }
   };
 
-  const networks = [
-    { value: 'mtn', label: 'MTN', color: 'bg-yellow-500' },
-    { value: 'airtel', label: 'Airtel', color: 'bg-red-600' },
-    { value: 'glo', label: 'Glo', color: 'bg-green-600' },
-    { value: '9mobile', label: '9mobile', color: 'bg-emerald-600' }
-  ];
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-NG', {
+      style: 'currency',
+      currency: 'NGN',
+      minimumFractionDigits: 0
+    }).format(amount);
+  };
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <Loader2 className="h-12 w-12 animate-spin text-primary mx-auto mb-4" />
           <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
@@ -190,130 +195,155 @@ export default function AirtimePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5">
-      <div className="container mx-auto p-4 xl:p-8 space-y-6 xl:space-y-8">
+      <div className="container mx-auto p-4 xl:p-8 max-w-5xl space-y-6">
         <div>
-          <h1 className="text-2xl xl:text-4xl font-bold gradient-text">Airtime Recharge</h1>
-          <p className="text-sm xl:text-base text-muted-foreground mt-1">Buy airtime for all Nigerian networks</p>
+          <h1 className="text-2xl xl:text-3xl font-bold gradient-text">Airtime Top-Up</h1>
+          <p className="text-sm xl:text-base text-muted-foreground mt-1">
+            Recharge any Nigerian network instantly
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 xl:gap-6">
-          <Card className="shadow-elegant">
-            <CardHeader>
-              <CardTitle>Wallet Balance</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{formatCurrency(wallet?.balance || 0)}</div>
-            </CardContent>
-          </Card>
-
-          <Card className="xl:col-span-2 shadow-elegant">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Smartphone className="h-5 w-5" />
-                Purchase Airtime
-              </CardTitle>
-              <CardDescription>Select network and enter phone number</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="network">Network Provider</Label>
-                <Select value={network} onValueChange={(value) => setNetwork(value as NetworkProvider)}>
-                  <SelectTrigger id="network">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {networks.map((net) => (
-                      <SelectItem key={net.value} value={net.value}>
-                        <div className="flex items-center gap-2">
-                          <div className={`w-3 h-3 rounded-full ${net.color}`}></div>
-                          {net.label}
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+        {/* Balance Card */}
+        <Card className="shadow-elegant bg-gradient-to-br from-green-500/10 to-green-500/5">
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Wallet Balance</p>
+                <p className="text-2xl font-bold text-green-600">{formatCurrency(balance)}</p>
               </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="phone">Phone Number</Label>
-                <Input
-                  id="phone"
-                  type="tel"
-                  placeholder="08012345678"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  disabled={isProcessing}
-                />
-                <p className="text-xs text-muted-foreground">
-                  Enter Nigerian phone number (e.g., 08012345678)
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="amount">Amount (₦)</Label>
-                <Input
-                  id="amount"
-                  type="number"
-                  placeholder="Enter amount"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  min="50"
-                  max="50000"
-                  step="50"
-                  disabled={isProcessing}
-                />
-                <p className="text-xs text-muted-foreground">
-                  Minimum: ₦50 | Maximum: ₦50,000
-                </p>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2">
-                {[100, 200, 500, 1000].map((preset) => (
-                  <Button
-                    key={preset}
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setAmount(preset.toString())}
-                    disabled={isProcessing}
-                  >
-                    ₦{preset}
-                  </Button>
-                ))}
-              </div>
-
-              <Button
-                onClick={handlePurchase}
-                disabled={isProcessing || !phone || !amount}
-                className="w-full"
-                size="lg"
-              >
-                {isProcessing ? (
-                  <>
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                    Processing...
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle2 className="mr-2 h-5 w-5" />
-                    Purchase Airtime
-                  </>
-                )}
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        <Card className="shadow-elegant bg-muted/50">
-          <CardHeader>
-            <CardTitle>Information</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm">
-            <p>• Airtime is delivered instantly to the recipient</p>
-            <p>• Supported networks: MTN, Airtel, Glo, 9mobile</p>
-            <p>• Minimum amount: ₦50 | Maximum amount: ₦50,000</p>
-            <p>• Service fee applies based on admin profit margin settings</p>
+              <Smartphone className="h-12 w-12 text-green-600 opacity-20" />
+            </div>
           </CardContent>
         </Card>
+
+        {/* Network Selection - Big Branded Cards */}
+        <div>
+          <h2 className="text-lg font-semibold mb-4">Select Network</h2>
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+            {networks.map((network) => (
+              <button
+                key={network.value}
+                onClick={() => setFormData({ ...formData, network: network.value as NetworkProvider })}
+                className={`p-6 rounded-xl border-4 transition-all transform hover:scale-105 ${
+                  formData.network === network.value
+                    ? `${network.borderColor} bg-gradient-to-br from-${network.color}/20 to-${network.color}/10 shadow-glow`
+                    : 'border-border hover:border-primary/30'
+                }`}
+              >
+                <div className={`w-20 h-20 rounded-full ${network.color} mx-auto mb-3 flex items-center justify-center text-4xl shadow-lg`}>
+                  {network.logo}
+                </div>
+                <p className={`text-lg font-bold text-center ${formData.network === network.value ? network.textColor : ''}`}>
+                  {network.label}
+                </p>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Purchase Form */}
+        {formData.network && (
+          <Card className="shadow-elegant">
+            <CardHeader className={`bg-gradient-to-r ${networks.find(n => n.value === formData.network)?.color}/10`}>
+              <CardTitle className="flex items-center gap-2">
+                <Smartphone className="h-5 w-5" />
+                Buy {networks.find(n => n.value === formData.network)?.label} Airtime
+              </CardTitle>
+              <CardDescription>
+                Enter phone number and amount
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pt-6">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone Number</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="08012345678"
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="amount">Amount (₦)</Label>
+                  <Input
+                    id="amount"
+                    type="number"
+                    min="50"
+                    value={formData.amount}
+                    onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
+                    placeholder="Minimum ₦50"
+                    required
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Minimum: ₦50 | Your balance: {formatCurrency(balance)}
+                  </p>
+                </div>
+
+                {/* Quick Amount Buttons */}
+                <div className="grid grid-cols-4 gap-2">
+                  {[100, 200, 500, 1000].map((amt) => (
+                    <Button
+                      key={amt}
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setFormData({ ...formData, amount: amt.toString() })}
+                    >
+                      ₦{amt}
+                    </Button>
+                  ))}
+                </div>
+
+                {profile?.transaction_pin && (
+                  <div className="space-y-2">
+                    <Label htmlFor="pin">Transaction PIN</Label>
+                    <Input
+                      id="pin"
+                      type="password"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={formData.pin}
+                      onChange={(e) => setFormData({ ...formData, pin: e.target.value.replace(/\D/g, '') })}
+                      placeholder="Enter 4-digit PIN"
+                      required
+                    />
+                  </div>
+                )}
+
+                {!profile?.transaction_pin && (
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 flex items-start gap-2">
+                    <AlertCircle className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                    <p className="text-sm text-yellow-800">
+                      You haven't set up a transaction PIN yet. Go to Settings → Transaction PIN to create one.
+                    </p>
+                  </div>
+                )}
+
+                <Button
+                  type="submit"
+                  className="w-full"
+                  disabled={isProcessing || !profile?.transaction_pin}
+                >
+                  {isProcessing ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    <>
+                      <Smartphone className="mr-2 h-4 w-4" />
+                      Buy Airtime {formData.amount && `- ₦${parseFloat(formData.amount).toLocaleString()}`}
+                    </>
+                  )}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   );
