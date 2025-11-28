@@ -7,6 +7,7 @@ import Sidebar from '@/components/common/Sidebar';
 import TopBar from '@/components/common/TopBar';
 import MobileNav from '@/components/common/MobileNav';
 import APIDocs from '@/pages/APIDocs';
+import Login from '@/pages/Login';
 import routes from './routes';
 
 // Scroll to top component
@@ -20,6 +21,22 @@ function ScrollToTop() {
   return null;
 }
 
+// Layout wrapper for authenticated pages
+function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen">
+      <Sidebar />
+      <div className="flex-1 flex flex-col">
+        <TopBar />
+        <main className="flex-grow overflow-auto pb-20 xl:pb-0">
+          {children}
+        </main>
+      </div>
+      <MobileNav />
+    </div>
+  );
+}
+
 const App = () => {
   return (
     <Router>
@@ -27,33 +44,29 @@ const App = () => {
         <Toaster />
         <ScrollToTop />
         <Routes>
-          {/* Public API Docs Route - No Auth Required */}
+          {/* Public Routes - No Auth Required */}
           <Route path="/api/docs" element={<APIDocs />} />
+          <Route path="/login" element={<Login />} />
           
-          {/* Protected Routes */}
-          <Route path="*" element={
-            <RequireAuth whiteList={['/login']}>
-              <div className="flex min-h-screen">
-                <Sidebar />
-                <div className="flex-1 flex flex-col">
-                  <TopBar />
-                  <main className="flex-grow overflow-auto pb-20 xl:pb-0">
-                    <Routes>
-                      {routes.filter(route => route.path !== '/api/docs').map((route, index) => (
-                        <Route
-                          key={index}
-                          path={route.path}
-                          element={route.element}
-                        />
-                      ))}
-                      <Route path="*" element={<Navigate to="/" replace />} />
-                    </Routes>
-                  </main>
-                </div>
-                <MobileNav />
-              </div>
-            </RequireAuth>
-          } />
+          {/* Protected Routes - Auth Required */}
+          {routes
+            .filter(route => route.path !== '/api/docs' && route.path !== '/login')
+            .map((route, index) => (
+              <Route
+                key={index}
+                path={route.path}
+                element={
+                  <RequireAuth whiteList={['/login', '/api/docs']}>
+                    <AuthenticatedLayout>
+                      {route.element}
+                    </AuthenticatedLayout>
+                  </RequireAuth>
+                }
+              />
+            ))}
+          
+          {/* Catch-all redirect */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
     </Router>
