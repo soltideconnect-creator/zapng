@@ -11,7 +11,8 @@ export default defineConfig({
   plugins: [react(), svgr({
       svgrOptions: {
         icon: true, exportType: 'named', namedExport: 'ReactComponent', }, }), VitePWA({
-      registerType: 'autoUpdate', includeAssets: ['favicon.svg', 'favicon.png', 'icons/*.png', miaodaDevPlugin()],
+      registerType: 'autoUpdate', includeAssets: [
+        'favicon.svg', 'favicon.png', 'icons/*.png', miaodaDevPlugin()],
       manifest: {
         name: 'ZapNG',
         short_name: 'ZapNG',
