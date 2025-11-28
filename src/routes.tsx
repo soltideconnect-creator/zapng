@@ -3,6 +3,9 @@ import Login from './pages/Login';
 import Wallet from './pages/Wallet';
 import Airtime from './pages/Airtime';
 import Data from './pages/Data';
+import Electricity from './pages/Electricity';
+import CableTV from './pages/CableTV';
+import Betting from './pages/Betting';
 import Transactions from './pages/Transactions';
 import Admin from './pages/Admin';
 import APIAccess from './pages/APIAccess';
@@ -44,6 +47,24 @@ const routes: RouteConfig[] = [
     name: 'Data',
     path: '/data',
     element: <Data />,
+    visible: true
+  },
+  {
+    name: 'Electricity',
+    path: '/electricity',
+    element: <Electricity />,
+    visible: true
+  },
+  {
+    name: 'Cable TV',
+    path: '/cable-tv',
+    element: <CableTV />,
+    visible: true
+  },
+  {
+    name: 'Betting',
+    path: '/betting',
+    element: <Betting />,
     visible: true
   },
   {
