@@ -5,7 +5,6 @@ import { supabase } from '@/db/supabase';
 import { Toaster } from '@/components/ui/toaster';
 import Sidebar from '@/components/common/Sidebar';
 import TopBar from '@/components/common/TopBar';
-import MobileNav from '@/components/common/MobileNav';
 import APIDocs from '@/pages/APIDocs';
 import Login from '@/pages/Login';
 import routes from './routes';
@@ -28,11 +27,10 @@ function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
       <Sidebar />
       <div className="flex-1 flex flex-col">
         <TopBar />
-        <main className="flex-grow overflow-auto pb-20 xl:pb-0">
+        <main className="flex-grow overflow-auto">
           {children}
         </main>
       </div>
-      <MobileNav />
     </div>
   );
 }
